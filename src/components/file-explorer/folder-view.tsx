@@ -60,7 +60,7 @@ export function FolderView({
   };
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString('vi-VN', {
+    return new Date(dateStr).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
@@ -99,26 +99,26 @@ export function FolderView({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                Sắp xếp: {sortBy === 'name' ? 'Tên' : sortBy === 'date' ? 'Ngày' : 'Kích thước'}
+                Sort by: {sortBy === 'name' ? 'Name' : sortBy === 'date' ? 'Date' : 'Size'}
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem onClick={() => setSortBy('name')}>
-                Sắp xếp theo tên
+                Sort by name
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('date')}>
-                Sắp xếp theo ngày
+                Sort by date
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('size')}>
-                Sắp xếp theo kích thước
+                Sort by size
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
           {selectedItems.size > 0 && (
             <div className="text-sm text-gray-600">
-              Đã chọn {selectedItems.size} mục
+              {selectedItems.size} item{selectedItems.size !== 1 ? 's' : ''} selected
             </div>
           )}
         </div>
@@ -177,14 +177,14 @@ export function FolderView({
                       e.stopPropagation();
                       onItemAction?.('open', item);
                     }}>
-                      Mở
+                      Open
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={(e) => {
                       e.stopPropagation();
                       onItemAction?.('download', item);
                     }}>
                       <Download className="h-4 w-4 mr-2" />
-                      Tải xuống
+                      Download
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -220,7 +220,7 @@ export function FolderView({
                     </p>
                     {item.status && (
                       <Badge variant={item.status === 'new' ? 'default' : 'secondary'} className="text-xs">
-                        {item.status === 'new' ? 'Mới' : item.status === 'updated' ? 'Cập nhật' : item.status}
+                        {item.status === 'new' ? 'New' : item.status === 'updated' ? 'Updated' : item.status}
                       </Badge>
                     )}
                   </div>
@@ -240,10 +240,10 @@ export function FolderView({
                 <th className="w-8 px-4 py-3">
                   <input type="checkbox" className="rounded border-gray-300" />
                 </th>
-                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Tên</th>
-                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Ngày sửa</th>
-                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Kích thước</th>
-                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Trạng thái</th>
+                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Name</th>
+                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Modified</th>
+                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Size</th>
+                <th className="text-left px-4 py-3 text-sm font-medium text-gray-700">Status</th>
                 <th className="w-12"></th>
               </tr>
             </thead>
@@ -293,7 +293,7 @@ export function FolderView({
                   <td className="px-4 py-3">
                     {item.status && (
                       <Badge variant={item.status === 'new' ? 'default' : 'secondary'}>
-                        {item.status === 'new' ? 'Mới' : item.status === 'updated' ? 'Cập nhật' : item.status}
+                        {item.status === 'new' ? 'New' : item.status === 'updated' ? 'Updated' : item.status}
                       </Badge>
                     )}
                   </td>
@@ -309,14 +309,14 @@ export function FolderView({
                           e.stopPropagation();
                           onItemAction?.('open', item);
                         }}>
-                          Mở
+                          Open
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={(e) => {
                           e.stopPropagation();
                           onItemAction?.('download', item);
                         }}>
                           <Download className="h-4 w-4 mr-2" />
-                          Tải xuống
+                          Download
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -332,7 +332,7 @@ export function FolderView({
       {sortedItems.length === 0 && (
         <div className="text-center py-12">
           <Folder className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-600">Không có dự án nào</p>
+          <p className="text-gray-600">No projects found</p>
         </div>
       )}
     </div>

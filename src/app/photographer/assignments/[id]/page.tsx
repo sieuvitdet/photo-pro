@@ -12,9 +12,9 @@ const assignments = [
     title: 'Fashion Collection Spring 2024',
     date: '2024-01-15',
     time: '09:00 - 13:00',
-    location: 'Quận 1, HCMC',
+    location: 'District 1, HCMC',
     status: 'In Progress',
-    team: ['Nguyễn Văn An', 'Lê Văn Cường'],
+    team: ['Van An Nguyen', 'Van Cuong Le'],
     equipment: ['Canon R5', 'Sony A7R IV', 'Profoto B10']
   },
   {
@@ -22,9 +22,9 @@ const assignments = [
     title: 'Corporate Event - Annual Meeting',
     date: '2024-01-10',
     time: '14:00 - 20:00',
-    location: 'Quận 7, HCMC',
+    location: 'District 7, HCMC',
     status: 'Delivered',
-    team: ['Trần Quốc Dũng'],
+    team: ['Quoc Dung Tran'],
     equipment: ['Canon R6', 'Sigma 24-70mm f/2.8']
   },
 ];

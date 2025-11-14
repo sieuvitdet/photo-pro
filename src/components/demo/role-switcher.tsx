@@ -16,28 +16,28 @@ export interface DemoUser {
 const demoUsers: DemoUser[] = [
   {
     id: 'client-1',
-    name: 'Nguyễn Minh Tuấn',
+    name: 'Minh Tuan Nguyen',
     role: 'Client-VIP',
     icon: User,
     color: 'text-yellow-600'
   },
   {
     id: 'client-2',
-    name: 'Lê Thị Hương',
+    name: 'Thi Huong Le',
     role: 'Client-Regular',
     icon: User,
     color: 'text-blue-600'
   },
   {
     id: 'photographer-1',
-    name: 'Trần Văn Hùng',
+    name: 'Hung Tran',
     role: 'Photographer',
     icon: Camera,
     color: 'text-purple-600'
   },
   {
     id: 'photographer-2',
-    name: 'Nguyễn Thị Mai',
+    name: 'Thi Mai Nguyen',
     role: 'Photographer',
     icon: Camera,
     color: 'text-purple-600'
@@ -71,7 +71,7 @@ export function RoleSwitcher({ currentUser, onUserChange }: RoleSwitcherProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>🎭 Demo Mode - Chuyển vai trò</DropdownMenuLabel>
+        <DropdownMenuLabel>🎭 Demo Mode - Switch Role</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {demoUsers.map((user) => {
           const UserIcon = user.icon;

@@ -19,12 +19,12 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left">
-              <p className="text-sm font-semibold">🚀 DEMO MODE - Truy cập nhanh các trang</p>
+              <p className="text-sm font-semibold">🚀 DEMO MODE - Quick access to app portals</p>
             </div>
             <div className="flex flex-wrap gap-2 justify-center">
               <Link href="/customer">
                 <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
-                  👤 Khách hàng
+                  👤 Customer
                 </Button>
               </Link>
               <Link href="/photographer">

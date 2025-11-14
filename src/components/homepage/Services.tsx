@@ -7,35 +7,35 @@ import { toast } from 'sonner';
 const services = [
   { 
     id: 's1', 
-    name: 'Chụp nội thất hoàn thiện', 
-    price: '2.500.000 ₫/ngày', 
-    description: 'Chụp ảnh nội thất đã hoàn thiện với ánh sáng tự nhiên và nhân tạo', 
+    name: 'Interior Photography', 
+    price: '$100/day', 
+    description: 'Photograph completed interiors with natural and artificial lighting', 
     image: '/images/hero-pld3.jpg', 
-    features: ['Chụp 360° toàn bộ không gian', 'Retouch 50+ ảnh', 'Giao file RAW + Final'] 
+    features: ['360° full space photography', 'Retouch 50+ photos', 'RAW + Final files delivery'] 
   },
   { 
     id: 's2', 
-    name: 'Chụp tiến độ thi công', 
-    price: '1.800.000 ₫/ngày', 
-    description: 'Ghi lại từng giai đoạn thi công để báo cáo tiến độ', 
+    name: 'Construction Progress Photography', 
+    price: '$75/day', 
+    description: 'Document each construction phase for progress reporting', 
     image: '/images/hero-pld4.jpg', 
-    features: ['Chụp định kỳ theo tiến độ', 'Báo cáo trực quan', 'Lưu trữ lâu dài'] 
+    features: ['Periodic photography by progress', 'Visual reports', 'Long-term storage'] 
   },
   { 
     id: 's3', 
-    name: 'Chụp kiến trúc bên ngoài', 
-    price: '2.000.000 ₫/ngày', 
-    description: 'Chụp ảnh kiến trúc mặt tiền, tổng thể công trình', 
+    name: 'Architecture Exterior Photography', 
+    price: '$80/day', 
+    description: 'Photograph building facades and overall structure', 
     image: '/images/hero-pld1.jpg', 
-    features: ['Chụp nhiều góc độ', 'Xử lý hậu kỳ chuyên nghiệp', 'File độ phân giải cao'] 
+    features: ['Multiple angle shots', 'Professional post-processing', 'High resolution files'] 
   },
   { 
     id: 's4', 
-    name: 'Chụp Before & After', 
-    price: '1.500.000 ₫/ngày', 
-    description: 'So sánh trước và sau thi công, cải tạo', 
+    name: 'Before & After Photography', 
+    price: '$60/day', 
+    description: 'Compare before and after construction, renovation', 
     image: '/images/hero-pld3.jpg', 
-    features: ['Chụp cùng góc độ', 'Ghép ảnh so sánh', 'Tài liệu marketing'] 
+    features: ['Same angle shots', 'Comparison photo montage', 'Marketing materials'] 
   },
 ];
 
@@ -44,8 +44,8 @@ export default function Services() {
     <section id='service' className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Dịch vụ chụp ảnh kiến trúc</h2>
-          <p className="text-lg text-gray-600">Chuyên nghiệp – Chất lượng cao – Giá cạnh tranh</p>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Architecture Photography Services</h2>
+          <p className="text-lg text-gray-600">Professional – High Quality – Competitive Pricing</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -68,8 +68,8 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-none" onClick={() => toast.info('Vui lòng đăng nhập để đặt lịch')}>
-                  Đặt lịch chụp
+                <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-none" onClick={() => toast.info('Please login to schedule')}>
+                  Schedule Session
                 </Button>
               </div>
             </div>

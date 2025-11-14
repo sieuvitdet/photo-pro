@@ -11,7 +11,7 @@ const assignments = [
     title: 'Fashion Collection Spring 2024',
     date: '2024-01-15',
     time: '09:00 - 13:00',
-    location: 'Quận 1, HCMC',
+    location: 'District 1, HCMC',
     status: 'In Progress',
   },
   {
@@ -19,7 +19,7 @@ const assignments = [
     title: 'Corporate Event - Annual Meeting',
     date: '2024-01-10',
     time: '14:00 - 20:00',
-    location: 'Quận 7, HCMC',
+    location: 'District 7, HCMC',
     status: 'Delivered',
   },
 ];

@@ -13,28 +13,28 @@ import { ProjectType, CreateProjectDTO } from '@/types';
 const PROJECT_TYPES: { value: ProjectType; label: string; description: string }[] = [
   {
     value: 'Interior-Design',
-    label: 'Chụp nội thất hoàn thiện',
-    description: 'Chụp không gian nội thất đã hoàn thiện, trang trí'
+    label: 'Interior Photography',
+    description: 'Photograph completed interior spaces and decorations'
   },
   {
     value: 'Construction-Progress',
-    label: 'Chụp tiến độ thi công',
-    description: 'Ghi lại quá trình thi công xây dựng, cập nhật tiến độ'
+    label: 'Construction Progress Photography',
+    description: 'Document construction process and progress updates'
   },
   {
     value: 'Architecture-Exterior',
-    label: 'Chụp kiến trúc bên ngoài',
-    description: 'Chụp mặt ngoài công trình, kiến trúc tổng thể'
+    label: 'Architecture Exterior Photography',
+    description: 'Photograph building exteriors and overall architecture'
   },
   {
     value: 'Before-After',
-    label: 'Chụp Before-After',
-    description: 'Chụp so sánh trước và sau cải tạo/thi công'
+    label: 'Before-After Photography',
+    description: 'Compare before and after renovation/construction'
   },
   {
     value: 'Detail-Shots',
-    label: 'Chụp chi tiết nội thất',
-    description: 'Chụp cận cảnh các món đồ nội thất, chi tiết trang trí'
+    label: 'Interior Detail Photography',
+    description: 'Close-up shots of furniture and decorative details'
   }
 ];
 
@@ -70,27 +70,27 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
     const newErrors: Record<string, string> = {};
 
     if (!formData.title || formData.title.trim().length < 5) {
-      newErrors.title = 'Tên dự án phải có ít nhất 5 ký tự';
+      newErrors.title = 'Project name must be at least 5 characters';
     }
 
     if (!formData.type) {
-      newErrors.type = 'Vui lòng chọn loại dịch vụ';
+      newErrors.type = 'Please select a service type';
     }
 
     if (!formData.location || formData.location.trim().length < 3) {
-      newErrors.location = 'Vui lòng nhập tên địa điểm';
+      newErrors.location = 'Please enter location name';
     }
 
     if (!formData.locationAddress || formData.locationAddress.trim().length < 10) {
-      newErrors.locationAddress = 'Vui lòng nhập địa chỉ chi tiết (ít nhất 10 ký tự)';
+      newErrors.locationAddress = 'Please enter detailed address (at least 10 characters)';
     }
 
     if (!formData.description || formData.description.trim().length < 20) {
-      newErrors.description = 'Mô tả dự án phải có ít nhất 20 ký tự';
+      newErrors.description = 'Project description must be at least 20 characters';
     }
 
-    if (!formData.budget || formData.budget < 1000000) {
-      newErrors.budget = 'Ngân sách tối thiểu là 1,000,000 VNĐ';
+    if (!formData.budget || formData.budget < 100) {
+      newErrors.budget = 'Minimum budget is $100';
     }
 
     setErrors(newErrors);
@@ -106,7 +106,7 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
   };
 
   const formatCurrency = (value: number): string => {
-    return new Intl.NumberFormat('vi-VN').format(value);
+    return new Intl.NumberFormat('en-US').format(value);
   };
 
   return (
@@ -116,21 +116,21 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5" />
-            Loại dịch vụ chụp ảnh
+            Photography Service Type
           </CardTitle>
           <CardDescription>
-            Chọn loại dịch vụ phù hợp với nhu cầu của bạn
+            Choose the service type that fits your needs
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="type">Loại dịch vụ *</Label>
+            <Label htmlFor="type">Service Type *</Label>
             <Select
               value={formData.type}
               onValueChange={(value) => handleChange('type', value)}
             >
               <SelectTrigger className={errors.type ? 'border-red-500' : ''}>
-                <SelectValue placeholder="Chọn loại dịch vụ" />
+                <SelectValue placeholder="Select service type" />
               </SelectTrigger>
               <SelectContent>
                 {PROJECT_TYPES.map((type) => (
@@ -152,10 +152,10 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="title">Tên dự án *</Label>
+            <Label htmlFor="title">Project Name *</Label>
             <Input
               id="title"
-              placeholder="VD: Chụp hoàn thiện nội thất Căn hộ 3PN Vinhomes"
+              placeholder="E.g: Interior Photography - 3BR Apartment Vinhomes"
               value={formData.title}
               onChange={(e) => handleChange('title', e.target.value)}
               className={errors.title ? 'border-red-500' : ''}
@@ -175,18 +175,18 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
-            Địa điểm chụp
+            Shooting Location
           </CardTitle>
           <CardDescription>
-            Thông tin chi tiết về địa điểm thực hiện chụp ảnh
+            Detailed information about the photography location
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="location">Tên địa điểm *</Label>
+            <Label htmlFor="location">Location Name *</Label>
             <Input
               id="location"
-              placeholder="VD: Vinhomes Central Park, Masteri Thảo Điền..."
+              placeholder="E.g: Vinhomes Central Park, Masteri Thao Dien..."
               value={formData.location}
               onChange={(e) => handleChange('location', e.target.value)}
               className={errors.location ? 'border-red-500' : ''}
@@ -200,10 +200,10 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="locationAddress">Địa chỉ chi tiết *</Label>
+            <Label htmlFor="locationAddress">Detailed Address *</Label>
             <Input
               id="locationAddress"
-              placeholder="VD: Tòa Landmark 81, 208 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM"
+              placeholder="E.g: Landmark 81 Tower, 208 Nguyen Huu Canh, Binh Thanh, HCMC"
               value={formData.locationAddress}
               onChange={(e) => handleChange('locationAddress', e.target.value)}
               className={errors.locationAddress ? 'border-red-500' : ''}
@@ -217,16 +217,16 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="locationNotes">Ghi chú về địa điểm (tùy chọn)</Label>
+            <Label htmlFor="locationNotes">Location Notes (optional)</Label>
             <Textarea
               id="locationNotes"
-              placeholder="VD: Liên hệ BQL tầng trệt để lấy thẻ ra vào. Mật khẩu cửa: 1234#. Có chỗ đậu xe ở tầng hầm B2."
+              placeholder="E.g: Contact building management on ground floor for access card. Door code: 1234#. Parking available at basement B2."
               value={formData.locationNotes}
               onChange={(e) => handleChange('locationNotes', e.target.value)}
               rows={3}
             />
             <p className="text-xs text-gray-500">
-              Hướng dẫn đậu xe, cách vào, liên hệ, mật khẩu cửa...
+              Parking instructions, access, contact, door codes...
             </p>
           </div>
         </CardContent>
@@ -237,18 +237,18 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5" />
-            Chi tiết dự án
+            Project Details
           </CardTitle>
           <CardDescription>
-            Mô tả chi tiết về dự án và yêu cầu chụp ảnh
+            Detailed description of the project and photography requirements
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="description">Mô tả dự án *</Label>
+            <Label htmlFor="description">Project Description *</Label>
             <Textarea
               id="description"
-              placeholder="VD: Chụp ảnh hoàn thiện nội thất căn hộ cao cấp 3 phòng ngủ. Phong cách hiện đại, tối giản. Cần chụp: phòng khách, bếp, 3 phòng ngủ, 2 phòng tắm, ban công. Đặc biệt chú ý đến ánh sáng tự nhiên từ cửa sổ lớn."
+              placeholder="E.g: Interior photography for luxury 3-bedroom apartment. Modern, minimalist style. Need to photograph: living room, kitchen, 3 bedrooms, 2 bathrooms, balcony. Special attention to natural light from large windows."
               value={formData.description}
               onChange={(e) => handleChange('description', e.target.value)}
               rows={5}
@@ -261,7 +261,7 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
               </p>
             )}
             <p className="text-xs text-gray-500">
-              Mô tả chi tiết về không gian cần chụp, phong cách, yêu cầu đặc biệt...
+              Detailed description of spaces to photograph, style, special requirements...
             </p>
           </div>
         </CardContent>
@@ -272,19 +272,19 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <DollarSign className="h-5 w-5" />
-            Ngân sách dự kiến
+            Expected Budget
           </CardTitle>
           <CardDescription>
-            Nhập ngân sách bạn dự định cho dự án này
+            Enter your planned budget for this project
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="budget">Ngân sách (VNĐ) *</Label>
+            <Label htmlFor="budget">Budget (USD) *</Label>
             <Input
               id="budget"
               type="number"
-              placeholder="10000000"
+              placeholder="1000"
               value={formData.budget || ''}
               onChange={(e) => handleChange('budget', parseInt(e.target.value) || 0)}
               className={errors.budget ? 'border-red-500' : ''}
@@ -297,15 +297,15 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
             )}
             {formData.budget && formData.budget > 0 && (
               <p className="text-sm text-gray-600">
-                Ngân sách: <span className="font-semibold">{formatCurrency(formData.budget)} VNĐ</span>
+                Budget: <span className="font-semibold">${formatCurrency(formData.budget)}</span>
               </p>
             )}
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <p className="text-sm text-blue-900">
-              <strong>Lưu ý:</strong> Ngân sách này chỉ mang tính tham khảo.
-              Chi phí cuối cùng sẽ được xác nhận sau khi đánh giá yêu cầu cụ thể của bạn.
+              <strong>Note:</strong> This budget is for reference only.
+              Final cost will be confirmed after evaluating your specific requirements.
             </p>
           </div>
         </CardContent>
@@ -315,11 +315,11 @@ export function CreateProjectForm({ scheduledDateTime, onSubmit, onBack }: Creat
       <div className="flex justify-between gap-4">
         {onBack && (
           <Button type="button" variant="outline" onClick={onBack}>
-            Quay lại
+            Back
           </Button>
         )}
         <Button type="submit" className="ml-auto">
-          Tạo dự án
+          Create Project
         </Button>
       </div>
     </form>

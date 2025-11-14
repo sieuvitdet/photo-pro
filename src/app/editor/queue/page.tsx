@@ -9,7 +9,7 @@ const queue = [
   {
     id: '1',
     project: 'Fashion Collection Spring 2024',
-    client: 'Nguyễn Thị Minh Châu',
+    client: 'Minh Chau Nguyen',
     totalPhotos: 150,
     editedPhotos: 45,
     priority: 'High',
@@ -18,8 +18,8 @@ const queue = [
   },
   {
     id: '2',
-    project: 'Wedding Photography - Hùng & Lan',
-    client: 'Trần Văn Hùng',
+    project: 'Wedding Photography - Hung & Lan',
+    client: 'Hung Tran',
     totalPhotos: 300,
     editedPhotos: 300,
     priority: 'Medium',

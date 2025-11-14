@@ -1,10 +1,10 @@
 'use client';
 
 const testimonials = [
-  { id: 't1', name: 'Nguyễn Minh Tuấn', role: 'Chủ đầu tư Vinhomes', text: 'Dịch vụ chụp ảnh kiến trúc rất chuyên nghiệp, ảnh chất lượng cao và giao đúng hẹn!', rating: 5, avatar: 'https://i.pravatar.cc/100?img=1' },
-  { id: 't2', name: 'Lê Thị Hương', role: 'Kiến trúc sư', text: 'Hệ thống quản lý dự án rất tiện lợi, theo dõi tiến độ dễ dàng.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=2' },
-  { id: 't3', name: 'Trần Văn Đức', role: 'Chủ nhà phố', text: 'Chụp Before & After rất đẹp, giúp marketing hiệu quả.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=3' },
-  { id: 't4', name: 'Công ty XD Hòa Bình', role: 'Nhà thầu', text: 'Chụp tiến độ thi công giúp báo cáo với chủ đầu tư rất trực quan.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=4' },
+  { id: 't1', name: 'Minh Tuan Nguyen', role: 'Vinhomes Investor', text: 'Architecture photography service is very professional, high quality photos and delivered on time!', rating: 5, avatar: 'https://i.pravatar.cc/100?img=1' },
+  { id: 't2', name: 'Thi Huong Le', role: 'Architect', text: 'Project management system is very convenient, easy to track progress.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=2' },
+  { id: 't3', name: 'Van Duc Tran', role: 'Townhouse Owner', text: 'Before & After photography is beautiful, helps with effective marketing.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=3' },
+  { id: 't4', name: 'Hoa Binh Construction', role: 'Contractor', text: 'Construction progress photography helps report to investors very visually.', rating: 5, avatar: 'https://i.pravatar.cc/100?img=4' },
 ];
 
 function Stars({ rating }: { rating: number }) {
@@ -22,8 +22,8 @@ export default function Testimonials() {
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Khách hàng nói gì?</h2>
-          <p className="text-lg text-gray-600">Hơn 200+ dự án kiến trúc đã hoàn thành</p>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
+          <p className="text-lg text-gray-600">Over 200+ architecture projects completed</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {testimonials.map((t) => (

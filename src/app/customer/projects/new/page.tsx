@@ -23,7 +23,7 @@ export default function NewProjectPage() {
 
   const handleContinueToDetails = () => {
     if (!selectedDateTime) {
-      toast.error('Vui lòng chọn ngày và giờ chụp');
+      toast.error('Please select date and time for shooting');
       return;
     }
     setCurrentStep('details');
@@ -34,7 +34,7 @@ export default function NewProjectPage() {
     setCurrentStep('confirmation');
 
     setTimeout(() => {
-      toast.success('Tạo dự án thành công!');
+      toast.success('Project created successfully!');
       setTimeout(() => {
         router.push('/customer/projects');
       }, 1500);
@@ -56,14 +56,14 @@ export default function NewProjectPage() {
             onClick={() => router.back()}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Quay lại
+            Back
           </Button> */}
 
           <h1 className="text-3xl font-bold text-gray-900">
-            Tạo dự án chụp ảnh mới
+            Create New Photography Project
           </h1>
           <p className="text-gray-600 mt-2">
-            Đặt lịch và cung cấp thông tin chi tiết về dự án của bạn
+            Schedule and provide detailed information about your project
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function NewProjectPage() {
               `}>
                 {currentStep !== 'schedule' ? <Check className="h-5 w-5" /> : '1'}
               </div>
-              <span className="font-medium text-gray-900">Chọn lịch</span>
+              <span className="font-medium text-gray-900">Select Schedule</span>
             </div>
 
             <div className={`
@@ -97,7 +97,7 @@ export default function NewProjectPage() {
               `}>
                 {currentStep === 'confirmation' ? <Check className="h-5 w-5" /> : '2'}
               </div>
-              <span className="font-medium text-gray-900">Chi tiết dự án</span>
+              <span className="font-medium text-gray-900">Project Details</span>
             </div>
 
             <div className={`
@@ -115,7 +115,7 @@ export default function NewProjectPage() {
               `}>
                 3
               </div>
-              <span className="font-medium text-gray-900">Xác nhận</span>
+              <span className="font-medium text-gray-900">Confirm</span>
             </div>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function NewProjectPage() {
                   disabled={!selectedDateTime}
                   size="lg"
                 >
-                  Tiếp tục
+                  Continue
                 </Button>
               </div>
             </div>
@@ -156,38 +156,38 @@ export default function NewProjectPage() {
                   <Check className="h-8 w-8 text-green-600" />
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                  Đang tạo dự án...
+                  Creating project...
                 </h2>
                 <p className="text-gray-600">
-                  Dự án của bạn đang được xử lý. Vui lòng đợi trong giây lát.
+                  Your project is being processed. Please wait a moment.
                 </p>
               </div>
 
               <div className="bg-gray-50 rounded-lg p-6 space-y-4 text-start">
-                <h3 className="font-semibold text-gray-900">Thông tin dự án:</h3>
+                <h3 className="font-semibold text-gray-900">Project Information:</h3>
                 <div className="space-y-2 text-sm">
                   <div>
-                    <span className="text-gray-600">Tên dự án:</span>
+                    <span className="text-gray-600">Project Name:</span>
                     <span className="ml-2 font-medium">{projectData.title}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600">Loại dịch vụ:</span>
+                    <span className="text-gray-600">Service Type:</span>
                     <span className="ml-2 font-medium">{projectData.type}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600">Thời gian:</span>
+                    <span className="text-gray-600">Date & Time:</span>
                     <span className="ml-2 font-medium">
-                      {new Date(projectData.scheduledDate).toLocaleString('vi-VN')}
+                      {new Date(projectData.scheduledDate).toLocaleString('en-US')}
                     </span>
                   </div>
                   <div>
-                    <span className="text-gray-600">Địa điểm:</span>
+                    <span className="text-gray-600">Location:</span>
                     <span className="ml-2 font-medium">{projectData.location}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600">Ngân sách:</span>
+                    <span className="text-gray-600">Budget:</span>
                     <span className="ml-2 font-medium">
-                      {new Intl.NumberFormat('vi-VN').format(projectData.budget)} VNĐ
+                      {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(projectData.budget)}
                     </span>
                   </div>
                 </div>

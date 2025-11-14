@@ -20,10 +20,10 @@ export default function AnchorNav() {
 
   return (
     <nav className="hidden md:flex items-center gap-6 text-sm">
-      <a href="#service" onClick={(e) => handleAnchorClick(e, 'service')} className="text-gray-700 hover:text-gray-900">Dịch vụ</a>
-      <a href="#workflow" onClick={(e) => handleAnchorClick(e, 'workflow')} className="text-gray-700 hover:text-gray-900">Quy trình</a>
-      <a href="#team" onClick={(e) => handleAnchorClick(e, 'team')} className="text-gray-700 hover:text-gray-900">Đội ngũ</a>
-      <Link href="/login" className="px-4 py-2 rounded-lg bg-primary text-white">Đăng nhập/Đăng ký</Link>
+      <a href="#service" onClick={(e) => handleAnchorClick(e, 'service')} className="text-gray-700 hover:text-gray-900">Services</a>
+      <a href="#workflow" onClick={(e) => handleAnchorClick(e, 'workflow')} className="text-gray-700 hover:text-gray-900">Workflow</a>
+      <a href="#team" onClick={(e) => handleAnchorClick(e, 'team')} className="text-gray-700 hover:text-gray-900">Team</a>
+      <Link href="/login" className="px-4 py-2 rounded-lg bg-primary text-white">Login/Sign Up</Link>
     </nav>
   );
 }

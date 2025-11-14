@@ -6,7 +6,7 @@ import { CalendarDays } from 'lucide-react';
 export default function AdminCalendarPage() {
   const events = [
     { id: 'c1', date: '2024-02-01', title: 'Fashion Shoot' },
-    { id: 'c2', date: '2024-02-03', title: 'Wedding - Hùng & Lan' },
+    { id: 'c2', date: '2024-02-03', title: 'Wedding - Hung & Lan' },
   ];
 
   return (

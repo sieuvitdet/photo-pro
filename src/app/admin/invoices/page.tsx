@@ -4,11 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 const invoices = [
-  { id: 'inv_001', client: 'Nguyễn Thị Minh Châu', amount: 25000000, status: 'Paid' },
-  { id: 'inv_002', client: 'Trần Văn Hùng', amount: 15000000, status: 'Pending' },
+  { id: 'inv_001', client: 'Minh Chau Nguyen', amount: 25000, status: 'Paid' },
+  { id: 'inv_002', client: 'Hung Tran', amount: 15000, status: 'Pending' },
 ];
 
-const formatCurrency = (amount: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', minimumFractionDigits: 0 }).format(amount);
+const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(amount);
 const statusClass = (s: string) => s === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800';
 
 export default function AdminInvoicesPage() {

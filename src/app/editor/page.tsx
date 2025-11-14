@@ -20,9 +20,9 @@ export default function EditorDashboard() {
   const editingQueue = [
     {
       id: '1',
-      project: 'Chụp hoàn thiện nội thất Căn hộ 3PN Vinhomes Central Park',
-      client: 'Nguyễn Minh Tuấn',
-      photographer: 'Trần Văn Hùng',
+      project: 'Interior Photography - 3BR Apartment Vinhomes Central Park',
+      client: 'Minh Tuan Nguyen',
+      photographer: 'Hung Tran',
       totalPhotos: 25,
       editedPhotos: 15,
       priority: 'High',
@@ -35,9 +35,9 @@ export default function EditorDashboard() {
     },
     {
       id: '2',
-      project: 'Chụp kiến trúc Biệt thự Thảo Điền',
-      client: 'Lê Thị Hương',
-      photographer: 'Nguyễn Thị Mai',
+      project: 'Architecture Photography - Thao Dien Villa',
+      client: 'Thi Huong Le',
+      photographer: 'Thi Mai Nguyen',
       totalPhotos: 18,
       editedPhotos: 18,
       priority: 'Medium',
@@ -50,9 +50,9 @@ export default function EditorDashboard() {
     },
     {
       id: '3',
-      project: 'Chụp nội thất Văn phòng Co-working Space',
+      project: 'Interior Photography - Co-working Space Office',
       client: 'WorkHub Vietnam',
-      photographer: 'Nguyễn Thị Mai',
+      photographer: 'Thi Mai Nguyen',
       totalPhotos: 35,
       editedPhotos: 0,
       priority: 'Low',
@@ -89,7 +89,7 @@ export default function EditorDashboard() {
     {
       id: '3',
       filename: 'exterior-front.jpg',
-      project: 'Biệt thự Thảo Điền',
+      project: 'Thao Dien Villa',
       editType: 'Architecture Enhancement',
       timeSpent: '3h 00m',
       quality: 'Excellent',
@@ -101,10 +101,10 @@ export default function EditorDashboard() {
   // Notifications tab removed per UX simplification
 
   const stats = [
-    { label: 'Số ảnh chỉnh sửa', value: '15', change: '+3', trend: 'up' },
-    { label: 'Dự án đang tham gia', value: '3', change: '+1', trend: 'up' },
-    { label: 'Thời gian trung bình', value: '2.1h', change: '-0.2h', trend: 'down' },
-    { label: 'Dự án đã hoàn thành', value: '12', change: '+1', trend: 'up' }
+    { label: 'Photos Edited', value: '15', change: '+3', trend: 'up' },
+    { label: 'Active Projects', value: '3', change: '+1', trend: 'up' },
+    { label: 'Avg Time', value: '2.1h', change: '-0.2h', trend: 'down' },
+    { label: 'Completed Projects', value: '12', change: '+1', trend: 'up' }
   ];
 
   const getStatusColor = (status: string) => {
@@ -137,7 +137,7 @@ export default function EditorDashboard() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Quản lý dự án chỉnh sửa ảnh và workflow của bạn</p>
+        <p className="text-gray-600">Manage your photo editing projects and workflow</p>
       </div>
 
       {/* Stats Cards */}
@@ -165,10 +165,10 @@ export default function EditorDashboard() {
       {/* Main Content with Tabs */}
       <Tabs defaultValue="queue" className="space-y-6">
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="queue">Hàng đợi</TabsTrigger>
-          <TabsTrigger value="recent">Gần đây</TabsTrigger>
-          <TabsTrigger value="projects">Dự án</TabsTrigger>
-          <TabsTrigger value="settings">Cài đặt</TabsTrigger>
+          <TabsTrigger value="queue">Queue</TabsTrigger>
+          <TabsTrigger value="recent">Recent</TabsTrigger>
+          <TabsTrigger value="projects">Projects</TabsTrigger>
+          <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
 
         {/* Editing Queue Tab */}
@@ -177,7 +177,7 @@ export default function EditorDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <ImageIcon className="w-5 h-5 text-purple-600" />
-                <span>Hàng đợi chỉnh sửa</span>
+                <span>Editing Queue</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -199,27 +199,27 @@ export default function EditorDashboard() {
                           </span>
                           <span className="flex items-center">
                             <Clock className="h-3 w-3 mr-1" />
-                            {new Date(project.lastActivity).toLocaleDateString('vi-VN')}
+                            {new Date(project.lastActivity).toLocaleDateString('en-US')}
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col space-y-2">
                         <Badge className={getStatusColor(project.status)}>
-                          {project.status === 'In Progress' ? 'Đang xử lý' :
-                           project.status === 'Completed' ? 'Hoàn thành' : 'Chờ xử lý'}
+                          {project.status === 'In Progress' ? 'In Progress' :
+                           project.status === 'Completed' ? 'Completed' : 'Pending'}
                         </Badge>
                         <Badge className={getPriorityColor(project.priority)}>
-                          {project.priority === 'High' ? 'Cao' :
-                           project.priority === 'Medium' ? 'Trung bình' : 'Thấp'}
+                          {project.priority === 'High' ? 'High' :
+                           project.priority === 'Medium' ? 'Medium' : 'Low'}
                         </Badge>
                       </div>
                     </div>
                     
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-gray-600">Tiến độ</span>
+                        <span className="text-gray-600">Progress</span>
                         <span className="font-medium">
-                          {project.editedPhotos}/{project.totalPhotos} ảnh
+                          {project.editedPhotos}/{project.totalPhotos} photos
                         </span>
                       </div>
                       <Progress 
@@ -229,7 +229,7 @@ export default function EditorDashboard() {
                     </div>
                     
                     <div className="flex items-center justify-between mt-3 text-sm text-gray-500">
-                      <span>Hạn: {new Date(project.dueDate).toLocaleDateString('vi-VN')}</span>
+                      <span>Due: {new Date(project.dueDate).toLocaleDateString('en-US')}</span>
                       <span className="capitalize">{project.type.replace('-', ' ')}</span>
                     </div>
 
@@ -237,13 +237,13 @@ export default function EditorDashboard() {
                       <Button size="sm" variant="outline" asChild>
                         <Link href={`/editor/projects/${project.id}`}>
                           <Eye className="h-4 w-4 mr-1" />
-                          Xem chi tiết
+                          View Details
                         </Link>
                       </Button>
                       <Button size="sm" asChild>
                         <Link href={`/editor/projects/${project.id}`}>
                           <Edit className="h-4 w-4 mr-1" />
-                          Bắt đầu chỉnh sửa
+                          Start Editing
                         </Link>
                       </Button>
                     </div>
@@ -260,7 +260,7 @@ export default function EditorDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Edit className="w-5 h-5 text-blue-600" />
-                <span>Chỉnh sửa gần đây</span>
+                <span>Recent Edits</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -270,16 +270,16 @@ export default function EditorDashboard() {
                     <div className="flex items-start justify-between mb-2">
                       <h4 className="font-medium text-gray-900">{edit.filename}</h4>
                       <Badge className={getStatusColor(edit.status)}>
-                        {edit.status === 'Completed' ? 'Hoàn thành' : edit.status}
+                        {edit.status === 'Completed' ? 'Completed' : edit.status}
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-600 mb-2">Dự án: {edit.project}</p>
+                    <p className="text-sm text-gray-600 mb-2">Project: {edit.project}</p>
                     <div className="flex items-center justify-between text-sm text-gray-500 mb-2">
-                      <span>Loại: {edit.editType}</span>
-                      <span>Thời gian: {edit.timeSpent}</span>
+                      <span>Type: {edit.editType}</span>
+                      <span>Time: {edit.timeSpent}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Chất lượng: {edit.quality}</span>
+                      <span className="text-sm text-gray-600">Quality: {edit.quality}</span>
                       <div className="flex space-x-2">
                         <Button variant="ghost" size="sm">
                           <Eye className="w-4 h-4" />
@@ -303,7 +303,7 @@ export default function EditorDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Dự án đang xử lý</CardTitle>
+                <CardTitle>Projects In Progress</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -313,7 +313,7 @@ export default function EditorDashboard() {
                         <p className="font-medium text-sm">{project.project}</p>
                         <p className="text-xs text-gray-600">{project.client}</p>
                       </div>
-                      <Badge className="bg-blue-100 text-blue-800">Đang xử lý</Badge>
+                      <Badge className="bg-blue-100 text-blue-800">In Progress</Badge>
                     </div>
                   ))}
                 </div>
@@ -322,7 +322,7 @@ export default function EditorDashboard() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Dự án hoàn thành</CardTitle>
+                <CardTitle>Completed Projects</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -332,7 +332,7 @@ export default function EditorDashboard() {
                         <p className="font-medium text-sm">{project.project}</p>
                         <p className="text-xs text-gray-600">{project.client}</p>
                       </div>
-                      <Badge className="bg-green-100 text-green-800">Hoàn thành</Badge>
+                      <Badge className="bg-green-100 text-green-800">Completed</Badge>
                     </div>
                   ))}
                 </div>
@@ -347,17 +347,17 @@ export default function EditorDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Settings className="w-5 h-5 text-gray-600" />
-                <span>Cài đặt Editor</span>
+                <span>Editor Settings</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Thông tin cá nhân</h3>
+                  <h3 className="font-medium text-gray-900 mb-3">Personal Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Tên</label>
-                      <input type="text" className="w-full px-3 py-2 border border-gray-300 rounded-md" defaultValue="Nguyễn Thị Hoa" />
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                      <input type="text" className="w-full px-3 py-2 border border-gray-300 rounded-md" defaultValue="Hoa Nguyen" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
@@ -367,7 +367,7 @@ export default function EditorDashboard() {
                 </div>
 
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Chuyên môn</h3>
+                  <h3 className="font-medium text-gray-900 mb-3">Specialties</h3>
                   <div className="flex flex-wrap gap-2">
                     {['Color Grading', 'Retouching', 'Architecture', 'Interior Design'].map((skill) => (
                       <Badge key={skill} variant="outline">{skill}</Badge>
@@ -376,10 +376,10 @@ export default function EditorDashboard() {
                 </div>
 
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Tải lên</h3>
+                  <h3 className="font-medium text-gray-900 mb-3">Upload</h3>
                   <Button variant="outline">
                     <Upload className="h-4 w-4 mr-2" />
-                    Cập nhật portfolio
+                    Update Portfolio
                   </Button>
                 </div>
               </div>

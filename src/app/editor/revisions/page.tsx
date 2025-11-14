@@ -6,8 +6,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Filter, FileEdit } from 'lucide-react';
 
 const revisions = [
-  { id: 'r1', project: 'Fashion Collection', client: 'Nguyễn Thị Minh Châu', date: '2024-01-16', reason: 'Color too warm' },
-  { id: 'r2', project: 'Wedding Photography', client: 'Trần Văn Hùng', date: '2024-01-18', reason: 'Remove background objects' },
+  { id: 'r1', project: 'Fashion Collection', client: 'Minh Chau Nguyen', date: '2024-01-16', reason: 'Color too warm' },
+  { id: 'r2', project: 'Wedding Photography', client: 'Hung Tran', date: '2024-01-18', reason: 'Remove background objects' },
 ];
 
 export default function EditorRevisionsPage() {

@@ -20,8 +20,8 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     return (
       <div className="p-6">
         <div className="text-center py-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Đang chuyển hướng...</h2>
-        <p className="text-gray-600 mb-4">Chuyển đến forum dự án</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Redirecting...</h2>
+        <p className="text-gray-600 mb-4">Redirecting to project forum</p>
       </div>
     </div>
   );

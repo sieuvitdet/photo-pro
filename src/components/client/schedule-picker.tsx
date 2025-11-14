@@ -40,7 +40,7 @@ export function SchedulePicker({ onScheduleSelect }: SchedulePickerProps) {
   };
 
   const formatDisplayDate = (date: Date) => {
-    const days = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const day = days[date.getDay()];
     const dateNum = date.getDate();
     const month = date.getMonth() + 1;
@@ -71,10 +71,10 @@ export function SchedulePicker({ onScheduleSelect }: SchedulePickerProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5" />
-            Chọn ngày chụp
+            Select Shooting Date
           </CardTitle>
           <CardDescription>
-            Chọn ngày bạn muốn thực hiện chụp ảnh
+            Choose the date you want to schedule the photography session
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -97,7 +97,7 @@ export function SchedulePicker({ onScheduleSelect }: SchedulePickerProps) {
                 >
                   <span className="text-xs font-medium">{day}</span>
                   <span className="text-lg font-bold">{dateNum}</span>
-                  <span className="text-xs text-gray-500">Th{month}</span>
+                  <span className="text-xs text-gray-500">{month}</span>
                 </button>
               );
             })}
@@ -111,10 +111,10 @@ export function SchedulePicker({ onScheduleSelect }: SchedulePickerProps) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              Chọn giờ chụp
+              Select Shooting Time
             </CardTitle>
             <CardDescription>
-              Chọn khung giờ phù hợp với lịch trình của bạn
+              Choose a time slot that fits your schedule
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -147,12 +147,12 @@ export function SchedulePicker({ onScheduleSelect }: SchedulePickerProps) {
           <div className="flex items-center gap-2 text-blue-900">
             <Calendar className="h-5 w-5" />
             <span className="font-medium">
-              Lịch đã chọn: {new Date(selectedDate).toLocaleDateString('vi-VN', {
+              Selected schedule: {new Date(selectedDate).toLocaleDateString('en-US', {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
-              })} lúc {selectedTime}
+              })} at {selectedTime}
             </span>
           </div>
         </div>

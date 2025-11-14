@@ -24,10 +24,10 @@ export default function CustomerDashboard() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-gray-900">
-          Xin chào, Nguyễn Minh Tuấn! 👋
+          Hello, Minh Tuan Nguyen! 👋
         </h1>
         <p className="text-gray-600 mt-1">
-          Quản lý dự án chụp ảnh nội thất của bạn
+          Manage your interior photography projects
         </p>
       </div>
 
@@ -41,9 +41,9 @@ export default function CustomerDashboard() {
                   <PlusCircle className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <CardTitle>Tạo dự án mới</CardTitle>
+                  <CardTitle>Create New Project</CardTitle>
                   <CardDescription>
-                    Đặt lịch chụp ảnh nội thất
+                    Schedule an interior photography session
                   </CardDescription>
                 </div>
               </div>
@@ -59,9 +59,9 @@ export default function CustomerDashboard() {
                   <FolderOpen className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <CardTitle>Xem tất cả dự án</CardTitle>
+                  <CardTitle>View All Projects</CardTitle>
                   <CardDescription>
-                    Quản lý {stats.total} dự án của bạn
+                    Manage your {stats.total} projects
                   </CardDescription>
                 </div>
               </div>
@@ -74,39 +74,39 @@ export default function CustomerDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardDescription>Đang chờ</CardDescription>
+            <CardDescription>Pending</CardDescription>
             <CardTitle className="text-3xl">{stats.pending}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center text-sm text-blue-600">
               <Clock className="h-4 w-4 mr-1" />
-              Chờ photographer nhận
+              Waiting for photographer
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardDescription>Đang thực hiện</CardDescription>
+            <CardDescription>In Progress</CardDescription>
             <CardTitle className="text-3xl">{stats.inProgress}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center text-sm text-orange-600">
               <ImageIcon className="h-4 w-4 mr-1" />
-              Đang chụp/chỉnh sửa
+              Shooting/editing
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardDescription>Hoàn thành</CardDescription>
+            <CardDescription>Completed</CardDescription>
             <CardTitle className="text-3xl">{stats.completed}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center text-sm text-green-600">
               <CheckCircle2 className="h-4 w-4 mr-1" />
-              Đã giao ảnh
+              Photos delivered
             </div>
           </CardContent>
         </Card>
@@ -116,10 +116,10 @@ export default function CustomerDashboard() {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Dự án gần đây</CardTitle>
+            <CardTitle>Recent Projects</CardTitle>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/customer/projects">
-                Xem tất cả
+                View All
               </Link>
             </Button>
           </div>
@@ -128,11 +128,11 @@ export default function CustomerDashboard() {
           {recentProjects.length === 0 ? (
             <div className="text-center py-12">
               <FolderOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 mb-4">Chưa có dự án nào</p>
+              <p className="text-gray-600 mb-4">No projects yet</p>
               <Button asChild>
                 <Link href="/customer/projects/new">
                   <PlusCircle className="h-4 w-4 mr-2" />
-                  Tạo dự án đầu tiên
+                  Create First Project
                 </Link>
               </Button>
             </div>
@@ -160,7 +160,7 @@ export default function CustomerDashboard() {
                       </div>
                       <p className="text-sm text-gray-600">{project.location}</p>
                       <p className="text-xs text-gray-500 mt-1">
-                        {new Date(project.scheduledDate).toLocaleDateString('vi-VN', {
+                        {new Date(project.scheduledDate).toLocaleDateString('en-US', {
                           weekday: 'long',
                           year: 'numeric',
                           month: 'long',

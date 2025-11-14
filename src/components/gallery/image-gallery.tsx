@@ -128,8 +128,8 @@ export function ImageGallery({ images, onCommentClick, onDownload }: ImageGaller
               {selectedImage.width && selectedImage.height && (
                 <span>{selectedImage.width} × {selectedImage.height}</span>
               )}
-              <span>{new Date(selectedImage.uploadedAt).toLocaleDateString('vi-VN')}</span>
-              <span>Bởi: {selectedImage.uploadedByName}</span>
+              <span>{new Date(selectedImage.uploadedAt).toLocaleDateString('en-US')}</span>
+              <span>By: {selectedImage.uploadedByName}</span>
             </div>
           </div>
 
@@ -177,7 +177,7 @@ export function ImageGallery({ images, onCommentClick, onDownload }: ImageGaller
                 onClick={() => onDownload(selectedImage)}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Tải xuống
+                Download
               </Button>
             )}
           </div>
@@ -222,7 +222,7 @@ export function ImageGallery({ images, onCommentClick, onDownload }: ImageGaller
       {/* Empty State */}
       {images.length === 0 && (
         <div className="text-center py-12 bg-gray-50 rounded-lg">
-          <p className="text-gray-600">Chưa có ảnh nào được upload</p>
+          <p className="text-gray-600">No images uploaded yet</p>
         </div>
       )}
     </div>

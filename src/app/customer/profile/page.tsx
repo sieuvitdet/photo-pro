@@ -15,15 +15,15 @@ import Link from 'next/link';
 
 export default function CustomerProfile() {
   const customerData = {
-    name: 'Nguyễn Minh Tuấn',
+    name: 'Minh Tuan Nguyen',
     email: 'customer@example.com',
     phone: '+84 901 234 567',
-    address: '123 Nguyễn Huệ, Quận 1, TP.HCM',
+    address: '123 Nguyen Hue Street, District 1, Ho Chi Minh City',
     joinDate: '2023-01-15',
     tier: 'VIP',
     totalBookings: 8,
-    totalSpent: 125000000,
-    favoritePhotographer: 'Nguyễn Văn An',
+    totalSpent: 5000,
+    favoritePhotographer: 'Van An Nguyen',
     preferences: ['Wedding', 'Fashion', 'Portrait']
   };
 
@@ -31,8 +31,8 @@ export default function CustomerProfile() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Tài khoản của tôi</h1>
-        <p className="text-gray-600">Quản lý thông tin tài khoản và sở thích của bạn</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">My Account</h1>
+        <p className="text-gray-600">Manage your account information and preferences</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -48,7 +48,7 @@ export default function CustomerProfile() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="name">Họ và Tên</Label>
+                  <Label htmlFor="name">Full Name</Label>
                   <Input id="name" defaultValue={customerData.name} />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -56,20 +56,20 @@ export default function CustomerProfile() {
                   <Input id="email" type="email" defaultValue={customerData.email} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="phone">Số điện thoại</Label>
+                  <Label htmlFor="phone">Phone Number</Label>
                   <Input id="phone" defaultValue={customerData.phone} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="address">Địa chỉ</Label>
+                  <Label htmlFor="address">Address</Label>
                   <Input id="address" defaultValue={customerData.address} />
                 </div>
               </div>
               
               <div className="flex flex-col gap-2">
-                <Label htmlFor="bio">Giới thiệu</Label>
+                <Label htmlFor="bio">Bio</Label>
                 <Textarea
                   id="bio"
-                  placeholder="Hãy cho chúng tôi biết về bạn..."
+                  placeholder="Tell us about yourself..."
                   className="mt-1"
                   rows={4}
                 />
@@ -92,29 +92,29 @@ export default function CustomerProfile() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Trạng thái tài khoản</CardTitle>
+              <CardTitle>Account Status</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Tham gia từ</span>
+                <span className="text-sm text-gray-600">Joined since</span>
                 <span className="font-medium">{customerData.joinDate}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Loại tài khoản</span>
+                <span className="text-sm text-gray-600">Account Type</span>
                 <Badge className="bg-purple-100 text-purple-800">
                   {customerData.tier}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Tổng số lịch đặt</span>
+                <span className="text-sm text-gray-600">Total Bookings</span>
                 <span className="font-medium">{customerData.totalBookings}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Tổng chi tiêu</span>
+                <span className="text-sm text-gray-600">Total Spent</span>
                 <span className="font-medium">
-                  {new Intl.NumberFormat('vi-VN', {
+                  {new Intl.NumberFormat('en-US', {
                     style: 'currency',
-                    currency: 'VND',
+                    currency: 'USD',
                     minimumFractionDigits: 0,
                   }).format(customerData.totalSpent)}
                 </span>
@@ -124,7 +124,7 @@ export default function CustomerProfile() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Photographer Yêu Thích</CardTitle>
+              <CardTitle>Favorite Photographer</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center space-x-3">
@@ -135,7 +135,7 @@ export default function CustomerProfile() {
                   <p className="font-medium text-gray-900">{customerData.favoritePhotographer}</p>
                   <div className="flex items-center space-x-1">
                     <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                    <span className="text-sm text-gray-600">4.9 sao</span>
+                    <span className="text-sm text-gray-600">4.9 stars</span>
                   </div>
                 </div>
               </div>
@@ -144,17 +144,17 @@ export default function CustomerProfile() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Thao tác nhanh</CardTitle>
+              <CardTitle>Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <Button variant="outline" className="w-full justify-start">
                 <Edit className="w-4 h-4 mr-2" />
-                Chỉnh sửa hồ sơ
+                Edit Profile
               </Button>
               <Button variant="outline" className="w-full justify-start">
                 <Link className="w-4 h-4 mr-2 flex flex-row items-center gap-2" href='/customer/projects/new'>
                   <Camera className="w-4 h-4 mr-2" />
-                  Đặt lịch chụp mới
+                  Schedule New Session
                 </Link>
               </Button>
             </CardContent>

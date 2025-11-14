@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { ProjectComment } from '@/types';
 import { formatDistanceToNow } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import Image from 'next/image';
 
 interface CommentThreadProps {
@@ -44,11 +44,11 @@ export function CommentThread({
 
   // Filter comments based on user role and internal visibility
   const filteredComments = comments.filter(comment => {
-    // Client có thể thấy comment của chính họ và comment công khai
+    // Clients can see their own comments and public comments
     if (['Client-VIP', 'Client-Regular'].includes(currentUserRole)) {
       return !comment.isInternal || comment.userId === currentUserId;
     }
-    // Admin, QC, Photographer có thể thấy tất cả comment
+    // Admin, QC, Photographer can see all comments
     if (comment.isInternal && !showInternalComments) {
       return ['Admin', 'QC', 'Photographer'].includes(currentUserRole);
     }
@@ -58,12 +58,12 @@ export function CommentThread({
   // Group comments by thread
   const rootComments = filteredComments
     .filter(c => !c.parentId)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()); // Mới nhất trước
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()); // Newest first
   
   const getReplies = (commentId: string) => {
     return filteredComments
       .filter(c => c.parentId === commentId)
-      .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); // Reply thì cũ nhất trước
+      .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); // Replies oldest first
   };
 
   const handleSubmitComment = () => {
@@ -183,21 +183,21 @@ export function CommentThread({
                   {comment.isInternal && (
                     <Badge className="bg-gray-100 text-gray-600" variant="outline">
                       <Lock className="h-3 w-3 mr-1" />
-                      Nội bộ
+                      Internal
                     </Badge>
                   )}
                   {comment.priority && (
                     <Badge className={getPriorityColor(comment.priority)} variant="secondary">
                       <Flag className="h-3 w-3 mr-1" />
-                      {comment.priority === 'high' ? 'Cao' : 
-                       comment.priority === 'medium' ? 'Trung bình' : 'Thấp'}
+                      {comment.priority === 'high' ? 'High' : 
+                       comment.priority === 'medium' ? 'Medium' : 'Low'}
                     </Badge>
                   )}
                   <span className="text-xs text-gray-500">
-                    {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true, locale: vi })}
+                    {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true, locale: enUS })}
                   </span>
                   {comment.isEdited && (
-                    <span className="text-xs text-gray-400">(đã chỉnh sửa)</span>
+                    <span className="text-xs text-gray-400">(edited)</span>
                   )}
                 </div>
 
@@ -211,14 +211,14 @@ export function CommentThread({
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => startEdit(comment)}>
-                        Chỉnh sửa
+                        Edit
                       </DropdownMenuItem>
                       {onDeleteComment && (
                         <DropdownMenuItem
                           onClick={() => onDeleteComment(comment.id)}
                           className="text-red-600"
                         >
-                          Xóa
+                          Delete
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -236,10 +236,10 @@ export function CommentThread({
                   />
                   <div className="flex gap-2">
                     <Button size="sm" onClick={() => handleEditComment(comment.id)}>
-                      Lưu
+                      Save
                     </Button>
                     <Button size="sm" variant="outline" onClick={cancelEdit}>
-                      Hủy
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -267,7 +267,7 @@ export function CommentThread({
                 className="mt-2 text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1"
               >
                 <Reply className="h-3 w-3" />
-                Trả lời
+                Reply
               </button>
             )}
 
@@ -283,13 +283,13 @@ export function CommentThread({
                   <Textarea
                     value={replyContent}
                     onChange={(e) => setReplyContent(e.target.value)}
-                    placeholder={`Trả lời ${comment.userName}...`}
+                    placeholder={`Reply to ${comment.userName}...`}
                     className="min-h-[80px]"
                   />
                   <div className="flex gap-2 mt-2">
                     <Button size="sm" onClick={() => handleSubmitReply(comment.id)}>
                       <Send className="h-3 w-3 mr-2" />
-                      Gửi
+                      Send
                     </Button>
                     <Button
                       size="sm"
@@ -299,7 +299,7 @@ export function CommentThread({
                         setReplyContent('');
                       }}
                     >
-                      Hủy
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export function CommentThread({
           <Textarea
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Thêm comment hoặc feedback..."
+            placeholder="Add a comment or feedback..."
             className="min-h-[100px]"
           />
           
@@ -349,14 +349,14 @@ export function CommentThread({
                 />
                 <label htmlFor="internal-comment" className="text-sm text-gray-600 flex items-center">
                   <Lock className="h-3 w-3 mr-1" />
-                  Comment nội bộ (chỉ Admin, QC, Photographer, Editor thấy)
+                  Internal comment (only visible to Admin, QC, Photographer, Editor)
                 </label>
               </div>
             )}
 
             {/* Priority Selection - Available for all users */}
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600">Độ ưu tiên:</span>
+              <span className="text-sm text-gray-600">Priority:</span>
               <div className="flex space-x-2">
                 {['low', 'medium', 'high'].map((p) => (
                   <button
@@ -368,7 +368,7 @@ export function CommentThread({
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
-                    {p === 'high' ? 'Cao' : p === 'medium' ? 'Trung bình' : 'Thấp'}
+                    {p === 'high' ? 'High' : p === 'medium' ? 'Medium' : 'Low'}
                   </button>
                 ))}
               </div>
@@ -397,12 +397,12 @@ export function CommentThread({
                   type="text"
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
-                  placeholder="Thêm tag..."
+                  placeholder="Add tag..."
                   className="flex-1 px-2 py-1 text-sm border border-gray-300 rounded"
                   onKeyPress={(e) => e.key === 'Enter' && addTag()}
                 />
                 <Button size="sm" variant="outline" onClick={addTag}>
-                  Thêm
+                  Add
                 </Button>
               </div>
             </div>
@@ -410,11 +410,11 @@ export function CommentThread({
 
           <div className="flex justify-between items-center mt-2">
             <p className="text-xs text-gray-500">
-              Đang comment với tư cách: <span className="font-medium">{currentUserName}</span>
+              Commenting as: <span className="font-medium">{currentUserName}</span>
             </p>
             <Button onClick={handleSubmitComment} disabled={!newComment.trim()}>
               <Send className="h-4 w-4 mr-2" />
-              Gửi comment
+              Send Comment
             </Button>
           </div>
         </div>
@@ -424,7 +424,7 @@ export function CommentThread({
       <div className="space-y-6">
         {rootComments.length === 0 ? (
           <div className="text-center py-8 text-gray-500">
-            Chưa có comment nào. Hãy là người đầu tiên comment!
+            No comments yet. Be the first to comment!
           </div>
         ) : (
           rootComments.map(comment => renderComment(comment))

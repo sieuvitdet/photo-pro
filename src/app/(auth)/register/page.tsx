@@ -29,13 +29,13 @@ export default function RegisterPage() {
     setIsLoading(true);
 
     if (formData.password !== formData.confirmPassword) {
-      toast.warning('Mật khẩu không khớp!');
+      toast.warning('Passwords do not match!');
       setIsLoading(false);
       return;
     }
 
     if (formData.password.length < 6) {
-      toast.info('Mật khẩu phải có ít nhất 6 ký tự!');
+      toast.info('Password must be at least 6 characters!');
       setIsLoading(false);
       return;
     }
@@ -48,7 +48,7 @@ export default function RegisterPage() {
       registeredAt: new Date().toISOString()
     }));
 
-    toast.success(`Đăng ký thành công! Vui lòng đăng nhập ${formData.fullName}`);
+    toast.success(`Registration successful! Please log in, ${formData.fullName}`);
     
     router.push('/login');
 
@@ -70,31 +70,31 @@ export default function RegisterPage() {
           </div>
 
           <h2 className="text-white text-3xl md:text-4xl font-bold leading-tight mb-6">
-            Tham gia cộng đồng<br />
-            chuyên gia chụp ảnh<br />
-            kiến trúc hàng đầu
+            Join the leading<br />
+            architecture photography<br />
+            community
           </h2>
 
           <div className="space-y-4 mb-8">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
               <div>
-                <p className="text-white font-medium">Quản lý dự án thông minh</p>
-                <p className="text-white/60 text-sm">Theo dõi tiến độ từ booking đến giao hàng</p>
+                <p className="text-white font-medium">Smart project management</p>
+                <p className="text-white/60 text-sm">Track progress from booking to delivery</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
               <div>
-                <p className="text-white font-medium">Lưu trữ file an toàn</p>
-                <p className="text-white/60 text-sm">NAS storage với backup tự động</p>
+                <p className="text-white font-medium">Secure file storage</p>
+                <p className="text-white/60 text-sm">NAS storage with automatic backups</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
               <div>
-                <p className="text-white font-medium">Thanh toán minh bạch</p>
-                <p className="text-white/60 text-sm">Tích hợp Stripe, báo cáo chi tiết</p>
+                <p className="text-white font-medium">Transparent payments</p>
+                <p className="text-white/60 text-sm">Stripe integration and detailed reports</p>
               </div>
             </div>
           </div>
@@ -117,13 +117,13 @@ export default function RegisterPage() {
               <Camera className="w-8 h-8 text-slate-800" />
               <h1 className="text-2xl font-bold text-slate-900">PhotoPro</h1>
             </div>
-            <p className="text-sm text-slate-600">Giải pháp quản lý chụp ảnh kiến trúc</p>
+            <p className="text-sm text-slate-600">Architecture photography management platform</p>
           </div>
 
           {/* Title */}
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">Tạo tài khoản khách hàng</h2>
-            <p className="text-slate-600">Bắt đầu đặt dịch vụ chụp ảnh chuyên nghiệp</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-2">Create a customer account</h2>
+            <p className="text-slate-600">Start booking professional architecture shoots</p>
           </div>
 
           {/* Registration Form */}
@@ -132,14 +132,14 @@ export default function RegisterPage() {
               {/* Full Name */}
               <div className="space-y-2">
                 <Label htmlFor="fullName" className="text-sm font-medium text-slate-700">
-                  Họ và tên <span className="text-red-500">*</span>
+                  Full name <span className="text-red-500">*</span>
                 </Label>
                 <Input
                   id="fullName"
                   type="text"
                   value={formData.fullName}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
-                  placeholder="Nguyễn Văn A"
+                  placeholder="John Doe"
                   className="h-11"
                   required
                   autoComplete="name"
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                 {/* Password */}
                 <div className="space-y-2">
                   <Label htmlFor="password" className="text-sm font-medium text-slate-700">
-                    Mật khẩu <span className="text-red-500">*</span>
+                    Password <span className="text-red-500">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -186,18 +186,18 @@ export default function RegisterPage() {
                       size="sm"
                       className="absolute right-0 top-0 h-11 px-3 hover:bg-transparent"
                       onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="h-4 w-4 text-slate-400" /> : <Eye className="h-4 w-4 text-slate-400" />}
                     </Button>
                   </div>
-                  <p className="text-xs text-slate-500">Tối thiểu 6 ký tự</p>
+                  <p className="text-xs text-slate-500">Minimum 6 characters</p>
                 </div>
 
                 {/* Confirm Password */}
                 <div className="space-y-2">
                   <Label htmlFor="confirmPassword" className="text-sm font-medium text-slate-700">
-                    Xác nhận mật khẩu <span className="text-red-500">*</span>
+                    Confirm password <span className="text-red-500">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -216,7 +216,7 @@ export default function RegisterPage() {
                       size="sm"
                       className="absolute right-0 top-0 h-11 px-3 hover:bg-transparent"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      aria-label={showConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                      aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
                       {showConfirmPassword ? <EyeOff className="h-4 w-4 text-slate-400" /> : <Eye className="h-4 w-4 text-slate-400" />}
                     </Button>
@@ -232,13 +232,13 @@ export default function RegisterPage() {
                     required 
                   />
                   <label htmlFor="terms" className="text-sm text-slate-600">
-                    Tôi đồng ý với{' '}
+                    I agree to the{' '}
                     <Link href="/" className="text-slate-900 font-medium hover:underline">
-                      Điều khoản dịch vụ
+                      Terms of Service
                     </Link>
-                    {' '}và{' '}
+                    {' '}and{' '}
                     <Link href="/" className="text-slate-900 font-medium hover:underline">
-                      Chính sách bảo mật
+                      Privacy Policy
                     </Link>
                   </label>
                 </div>
@@ -252,10 +252,10 @@ export default function RegisterPage() {
                   {isLoading ? (
                     <span className="flex items-center gap-2">
                       <span className="animate-spin">⏳</span>
-                      Đang tạo tài khoản...
+                      Creating account...
                     </span>
                   ) : (
-                    'Đăng ký ngay'
+                    'Sign up now'
                   )}
                 </Button>
               </form>
@@ -264,9 +264,9 @@ export default function RegisterPage() {
           {/* Footer Links */}
           <div className="mt-6 text-center space-y-4">
             <p className="text-sm text-slate-600">
-              Đã có tài khoản?{' '}
+              Already have an account?{' '}
               <Link href="/login" className="font-semibold text-slate-900 hover:underline">
-                Đăng nhập
+                Sign in
               </Link>
             </p>
             
@@ -276,7 +276,7 @@ export default function RegisterPage() {
               onClick={() => router.push('/')}
               className="text-slate-600"
             >
-              ← Về trang chủ
+              ← Back to homepage
             </Button>
           </div>
         </div>

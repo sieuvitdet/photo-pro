@@ -8,7 +8,7 @@ import { Upload, CheckCircle, XCircle } from 'lucide-react';
 
 const uploads = [
   { id: 'u1', project: 'Fashion Collection Spring 2024', files: 10, status: 'Completed' },
-  { id: 'u2', project: 'Wedding Photography - Hùng & Lan', files: 6, status: 'In Progress' },
+  { id: 'u2', project: 'Wedding Photography - Hung & Lan', files: 6, status: 'In Progress' },
 ];
 
 const getStatusColor = (status: string) => {

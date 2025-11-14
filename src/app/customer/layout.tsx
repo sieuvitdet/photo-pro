@@ -14,9 +14,9 @@ interface CustomerLayoutProps {
 
 const navigation = [
   { name: 'Dashboard', href: '/customer', icon: LayoutDashboard },
-  { name: 'Dự án của tôi', href: '/customer/projects', icon: FolderOpen },
-  { name: 'Tạo dự án mới', href: '/customer/projects/new', icon: PlusCircle },
-  { name: 'Hồ sơ', href: '/customer/profile', icon: User },
+  { name: 'My Projects', href: '/customer/projects', icon: FolderOpen },
+  { name: 'New Project', href: '/customer/projects/new', icon: PlusCircle },
+  { name: 'Profile', href: '/customer/profile', icon: User },
 ];
 
 export default function CustomerLayout({ children }: CustomerLayoutProps) {
@@ -24,7 +24,7 @@ export default function CustomerLayout({ children }: CustomerLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const user = {
-    name: 'Nguyễn Minh Tuấn',
+    name: 'Minh Tuan Nguyen',
     tier: 'VIP',
     avatar: null
   };
@@ -83,19 +83,19 @@ export default function CustomerLayout({ children }: CustomerLayoutProps) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-gray-900 truncate">{user.name}</p>
-                <p className="text-xs text-gray-500">Khách hàng {user.tier}</p>
+                <p className="text-xs text-gray-500">{user.tier} Customer</p>
               </div>
             </div>
             <div className="flex gap-3 flex-col items-start">
               <Button variant="ghost" size="sm" className="flex-1" asChild>
                 <Link href="/customer/profile">
                   <Settings className="w-4 h-4 mr-2" />
-                  Cài đặt
+                  Settings
                 </Link>
               </Button>
               <Button variant="ghost" size="sm" className="flex-1" onClick={() => {/* Add logout logic here */}}>
                 <LogOut className="w-4 h-4 mr-2" />
-                Đăng xuất
+                Logout
               </Button>
             </div>
           </div>

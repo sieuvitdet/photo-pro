@@ -7,9 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Edit, Filter, Search } from 'lucide-react';
 
 const projects = [
-  { id: 'ep1', name: 'Fashion Collection Spring 2024', photographer: 'Nguyễn Văn An', status: 'In Progress', dueDate: '2024-02-15' },
-  { id: 'ep2', name: 'Wedding Photography - Hùng & Lan', photographer: 'Lê Văn Cường', status: 'Waiting Review', dueDate: '2024-01-22' },
-  { id: 'ep3', name: 'Corporate Event - Annual Meeting', photographer: 'Trần Quốc Dũng', status: 'Assigned', dueDate: '2024-02-02' },
+  { id: 'ep1', name: 'Fashion Collection Spring 2024', photographer: 'Van An Nguyen', status: 'In Progress', dueDate: '2024-02-15' },
+  { id: 'ep2', name: 'Wedding Photography - Hung & Lan', photographer: 'Van Cuong Le', status: 'Waiting Review', dueDate: '2024-01-22' },
+  { id: 'ep3', name: 'Corporate Event - Annual Meeting', photographer: 'Quoc Dung Tran', status: 'Assigned', dueDate: '2024-02-02' },
 ];
 
 export default function EditorProjectsPage() {

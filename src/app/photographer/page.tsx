@@ -16,7 +16,7 @@ import {
 import { mockProjects } from '@/data/mock/projects';
 
 export default function PhotographerDashboard() {
-  // Get projects assigned to photographer-1 (Trần Văn Hùng)
+  // Get projects assigned to photographer-1 (Tran Van Hung)
   const photographerProjects = mockProjects.filter(p => p.photographerId === 'photographer-1');
   
   const upcomingShoots = photographerProjects
@@ -25,8 +25,8 @@ export default function PhotographerDashboard() {
       id: project.id,
       client: project.clientName,
       type: project.type,
-      date: new Date(project.scheduledDate).toLocaleDateString('vi-VN'),
-      time: new Date(project.scheduledDate).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+      date: new Date(project.scheduledDate).toLocaleDateString('en-US'),
+      time: new Date(project.scheduledDate).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
       location: project.location,
       status: project.status === 'Accepted' ? 'Confirmed' : 'In Progress',
       priority: 'High',
@@ -41,24 +41,24 @@ export default function PhotographerDashboard() {
     progress: project.status === 'Completed' ? 100 : 
              project.status === 'Photos Uploaded' ? 80 :
              project.status === 'In Progress' ? 60 : 0,
-    dueDate: new Date(project.scheduledDate).toLocaleDateString('vi-VN'),
+    dueDate: new Date(project.scheduledDate).toLocaleDateString('en-US'),
     photos: project.files.length,
     hashId: project.hashId,
     comments: project.comments.length
   }));
 
   const stats = [
-    { label: 'Dự án tháng này', value: photographerProjects.length.toString(), change: '+2', trend: 'up' },
-    { label: 'Dự án hoàn thành', value: photographerProjects.filter(p => p.status === 'Completed').length.toString(), change: '+1', trend: 'up' },
-    { label: 'Đánh giá trung bình', value: '4.9', change: '+0.1', trend: 'up' },
-    { label: 'Tổng thu nhập', value: '45M VND', change: '+5M', trend: 'up' }
+    { label: 'Projects This Month', value: photographerProjects.length.toString(), change: '+2', trend: 'up' },
+    { label: 'Completed Projects', value: photographerProjects.filter(p => p.status === 'Completed').length.toString(), change: '+1', trend: 'up' },
+    { label: 'Average rating', value: '4.9', change: '+0.1', trend: 'up' },
+    { label: 'Total Earnings', value: '$1,800', change: '+$200', trend: 'up' }
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Photographer Dashboard</h1>
-        <p className="text-gray-600">Quản lý dự án chụp ảnh và portfolio của bạn</p>
+        <p className="text-gray-600">Manage your photography projects and portfolio</p>
       </div>
 
       {/* Stats Cards */}
@@ -89,7 +89,7 @@ export default function PhotographerDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <Calendar className="w-5 h-5 text-blue-600" />
-              <span>Dự án sắp tới</span>
+              <span>Upcoming Projects</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -127,12 +127,12 @@ export default function PhotographerDashboard() {
                       <Badge className={
                         shoot.status === 'Confirmed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
                       }>
-                        {shoot.status === 'Confirmed' ? 'Xác nhận' : 'Đang xử lý'}
+                        {shoot.status === 'Confirmed' ? 'Confirmed' : 'In Progress'}
                       </Badge>
                       <Button size="sm" variant="outline" asChild>
                         <Link href={`/photographer/projects/${shoot.id}`}>
                           <Eye className="h-4 w-4 mr-1" />
-                          Xem chi tiết
+                          View Details
                         </Link>
                       </Button>
                     </div>
@@ -148,7 +148,7 @@ export default function PhotographerDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <Camera className="w-5 h-5 text-purple-600" />
-              <span>Dự án gần đây</span>
+              <span>Recent Projects</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -162,15 +162,15 @@ export default function PhotographerDashboard() {
                       project.status === 'Photos Uploaded' ? 'bg-purple-100 text-purple-800' :
                       'bg-blue-100 text-blue-800'
                     }>
-                      {project.status === 'Completed' ? 'Hoàn thành' :
-                       project.status === 'Photos Uploaded' ? 'Đã upload' :
-                       project.status === 'In Progress' ? 'Đang xử lý' : project.status}
+                      {project.status === 'Completed' ? 'Completed' :
+                       project.status === 'Photos Uploaded' ? 'Uploaded' :
+                       project.status === 'In Progress' ? 'In Progress' : project.status}
                     </Badge>
                   </div>
                   <p className="text-sm text-gray-600 mb-3">Client: {project.client}</p>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-600">Tiến độ</span>
+                      <span className="text-gray-600">Progress</span>
                       <span className="font-medium">{project.progress}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -181,11 +181,11 @@ export default function PhotographerDashboard() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between mt-3 text-sm text-gray-500">
-                    <span>Hạn: {project.dueDate}</span>
+                    <span>Due: {project.dueDate}</span>
                     <div className="flex items-center space-x-2">
                       <span className="flex items-center">
                         <Camera className="h-3 w-3 mr-1" />
-                        {project.photos} ảnh
+                        {project.photos} photos
                       </span>
                       <span className="flex items-center">
                         <MessageSquare className="h-3 w-3 mr-1" />
@@ -197,7 +197,7 @@ export default function PhotographerDashboard() {
                     <Button size="sm" variant="outline" asChild>
                       <Link href={`/photographer/projects/${project.id}`}>
                         <Eye className="h-4 w-4 mr-1" />
-                        Xem chi tiết
+                        View Details
                       </Link>
                     </Button>
                     <Button size="sm" asChild>
@@ -217,17 +217,17 @@ export default function PhotographerDashboard() {
       {/* Quick Actions */}
       <Card className="mt-8">
         <CardHeader>
-          <CardTitle>Thao tác nhanh</CardTitle>
+          <CardTitle>Quick Actions</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Button className="flex flex-col items-center space-y-2 h-auto py-6">
               <Upload className="w-6 h-6" />
-              <span>Upload ảnh</span>
+              <span>Upload Photos</span>
             </Button>
             <Button variant="outline" className="flex flex-col items-center space-y-2 h-auto py-6">
               <Calendar className="w-6 h-6" />
-              <span>Xem lịch</span>
+              <span>View Calendar</span>
             </Button>
             <Button variant="outline" className="flex flex-col items-center space-y-2 h-auto py-6">
               <Camera className="w-6 h-6" />
@@ -235,7 +235,7 @@ export default function PhotographerDashboard() {
             </Button>
             <Button variant="outline" className="flex flex-col items-center space-y-2 h-auto py-6">
               <User className="w-6 h-6" />
-              <span>Hồ sơ</span>
+              <span>Profile</span>
             </Button>
           </div>
         </CardContent>

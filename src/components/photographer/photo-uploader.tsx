@@ -167,10 +167,10 @@ export function PhotoUploader({
           isDragging ? "text-blue-500" : "text-gray-400"
         )} />
         <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          Kéo thả ảnh vào đây hoặc click để chọn
+          Drag and drop images here or click to select
         </h3>
         <p className="text-sm text-gray-600 mb-4">
-          Hỗ trợ: JPG, PNG, RAW, CR2, NEF (Tối đa {maxSizeMB}MB/file)
+          Supported: JPG, PNG, RAW, CR2, NEF (Max {maxSizeMB}MB/file)
         </p>
         <input
           type="file"
@@ -182,7 +182,7 @@ export function PhotoUploader({
         />
         <label htmlFor="file-upload">
           <Button type="button" onClick={() => document.getElementById('file-upload')?.click()}>
-            Chọn ảnh từ máy
+            Select Images from Computer
           </Button>
         </label>
       </div>
@@ -193,10 +193,10 @@ export function PhotoUploader({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-semibold text-gray-900">
-                Đã chọn {files.length} file ({formatFileSize(totalSize)})
+                {files.length} file{files.length !== 1 ? 's' : ''} selected ({formatFileSize(totalSize)})
               </h3>
               <p className="text-sm text-gray-600">
-                {uploadedCount} đã upload, {uploadingCount} đang upload
+                {uploadedCount} uploaded, {uploadingCount} uploading
               </p>
             </div>
             <div className="flex gap-2">
@@ -206,7 +206,7 @@ export function PhotoUploader({
                 onClick={() => setFiles([])}
                 disabled={uploadingCount > 0}
               >
-                Xóa tất cả
+                Clear All
               </Button>
               <Button
                 size="sm"
@@ -214,7 +214,7 @@ export function PhotoUploader({
                 disabled={files.every(f => f.status !== 'pending')}
               >
                 <Upload className="h-4 w-4 mr-2" />
-                Upload tất cả
+                Upload All
               </Button>
             </div>
           </div>
@@ -295,12 +295,12 @@ export function PhotoUploader({
         <div className="flex gap-3">
           <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-medium text-blue-900 mb-1">Lưu ý khi upload:</p>
+            <p className="font-medium text-blue-900 mb-1">Upload Notes:</p>
             <ul className="text-blue-800 space-y-1">
-              <li>• File RAW sẽ được lưu để backup, file preview sẽ tự động tạo</li>
-              <li>• Đặt tên file rõ ràng để dễ quản lý (VD: living-room-001.jpg)</li>
-              <li>• Kiểm tra kỹ ảnh trước khi upload để tránh upload nhầm</li>
-              <li>• Sau khi upload xong, hãy thông báo cho khách hàng review</li>
+              <li>• RAW files will be saved for backup, preview files will be automatically created</li>
+              <li>• Name files clearly for easy management (e.g: living-room-001.jpg)</li>
+              <li>• Check photos carefully before uploading to avoid mistakes</li>
+              <li>• After uploading, notify the client to review</li>
             </ul>
           </div>
         </div>

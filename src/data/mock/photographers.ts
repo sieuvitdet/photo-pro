@@ -3,7 +3,7 @@ import { Photographer } from '@/types';
 export const mockPhotographers: Photographer[] = [
   {
     id: 'photographer-1',
-    name: 'Trần Văn Hùng',
+    name: 'Hung Tran',
     email: 'hung.tran@photopro.vn',
     phone: '+84 911 111 111',
     specialties: ['Interior', 'Architecture', 'Real Estate'],
@@ -14,7 +14,7 @@ export const mockPhotographers: Photographer[] = [
       'Profoto B10',
       'Manfrotto Tripod'
     ],
-    hourlyRate: 1500000,
+    hourlyRate: 65,
     availability: {
       monday: true,
       tuesday: true,
@@ -30,7 +30,7 @@ export const mockPhotographers: Photographer[] = [
     totalProjects: 87,
     completedProjects: 82,
     joinDate: '2021-06-10',
-    bio: 'Chuyên chụp ảnh nội thất và kiến trúc với hơn 5 năm kinh nghiệm. Từng làm việc với các studio thiết kế lớn tại TP.HCM.',
+    bio: 'Interior and architecture photographer with 5+ years of experience working alongside leading design studios in Ho Chi Minh City.',
     portfolio: [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0',
       'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136',
@@ -39,7 +39,7 @@ export const mockPhotographers: Photographer[] = [
   },
   {
     id: 'photographer-2',
-    name: 'Nguyễn Thị Mai',
+    name: 'Thi Mai Nguyen',
     email: 'mai.nguyen@photopro.vn',
     phone: '+84 922 222 222',
     specialties: ['Interior', 'Construction', 'Detail Shots'],
@@ -50,7 +50,7 @@ export const mockPhotographers: Photographer[] = [
       'Godox AD600Pro',
       'Gitzo Tripod'
     ],
-    hourlyRate: 1300000,
+    hourlyRate: 55,
     availability: {
       monday: true,
       tuesday: true,
@@ -66,7 +66,7 @@ export const mockPhotographers: Photographer[] = [
     totalProjects: 65,
     completedProjects: 61,
     joinDate: '2022-03-15',
-    bio: 'Chuyên chụp tiến độ thi công và nội thất hoàn thiện. Có kinh nghiệm làm việc với các công ty xây dựng và thiết kế.',
+    bio: 'Specializes in construction progress and finished interiors with hands-on experience supporting major construction and design firms.',
     portfolio: [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
       'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2',
@@ -75,7 +75,7 @@ export const mockPhotographers: Photographer[] = [
   },
   {
     id: 'photographer-3',
-    name: 'Phạm Minh Quân',
+    name: 'Minh Quan Pham',
     email: 'quan.pham@photopro.vn',
     phone: '+84 933 333 333',
     specialties: ['Architecture', 'Exterior', 'Aerial Photography'],
@@ -86,7 +86,7 @@ export const mockPhotographers: Photographer[] = [
       'DJI Mavic 3 Pro',
       'Profoto B10 Plus'
     ],
-    hourlyRate: 1800000,
+    hourlyRate: 78,
     availability: {
       monday: true,
       tuesday: true,
@@ -102,7 +102,7 @@ export const mockPhotographers: Photographer[] = [
     totalProjects: 103,
     completedProjects: 98,
     joinDate: '2020-11-20',
-    bio: 'Chuyên gia chụp kiến trúc và flycam. Từng thực hiện dự án cho nhiều công ty bất động sản lớn. Có bằng lái flycam hợp pháp.',
+    bio: 'Architecture and aerial photography expert with a licensed drone pilot certification and a portfolio of large real-estate projects.',
     portfolio: [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
       'https://images.unsplash.com/photo-1541888946425-d81bb19240f5',
@@ -111,7 +111,7 @@ export const mockPhotographers: Photographer[] = [
   },
   {
     id: 'photographer-4',
-    name: 'Lê Thị Phương',
+    name: 'Thi Phuong Le',
     email: 'phuong.le@photopro.vn',
     phone: '+84 944 444 444',
     specialties: ['Interior', 'Detail Shots', 'Product Photography'],
@@ -122,7 +122,7 @@ export const mockPhotographers: Photographer[] = [
       'Canon RF 70-200mm f/2.8L',
       'Profoto B10'
     ],
-    hourlyRate: 1400000,
+    hourlyRate: 60,
     availability: {
       monday: true,
       tuesday: true,
@@ -138,7 +138,7 @@ export const mockPhotographers: Photographer[] = [
     totalProjects: 72,
     completedProjects: 69,
     joinDate: '2021-08-05',
-    bio: 'Chuyên chụp chi tiết nội thất và sản phẩm nội thất. Có khả năng làm việc với ánh sáng tự nhiên và đèn studio.',
+    bio: 'Focuses on interior detail and product photography with strong command of both natural light and studio setups.',
     portfolio: [
       'https://images.unsplash.com/photo-1555041469-a586c61ea9bc',
       'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace',
@@ -147,7 +147,7 @@ export const mockPhotographers: Photographer[] = [
   },
   {
     id: 'photographer-5',
-    name: 'Hoàng Văn Nam',
+    name: 'Van Nam Hoang',
     email: 'nam.hoang@photopro.vn',
     phone: '+84 955 555 555',
     specialties: ['Construction', 'Progress Photography', 'Architecture'],
@@ -158,7 +158,7 @@ export const mockPhotographers: Photographer[] = [
       'DJI Mini 3 Pro',
       'Manfrotto Tripod'
     ],
-    hourlyRate: 1200000,
+    hourlyRate: 52,
     availability: {
       monday: true,
       tuesday: true,
@@ -174,7 +174,7 @@ export const mockPhotographers: Photographer[] = [
     totalProjects: 58,
     completedProjects: 55,
     joinDate: '2022-07-12',
-    bio: 'Chuyên chụp tiến độ thi công và công trường xây dựng. Có chứng chỉ an toàn lao động và kinh nghiệm làm việc tại công trường.',
+    bio: 'Construction and progress photographer holding safety certifications and extensive onsite experience.',
     portfolio: [
       'https://images.unsplash.com/photo-1503387762-592deb58ef4e',
       'https://images.unsplash.com/photo-1541888946425-d81bb19240f5',

@@ -5,9 +5,9 @@ import { Badge } from '@/components/ui/badge';
 import { DollarSign, Calendar } from 'lucide-react';
 
 const payouts = [
-  { id: 'e1', month: '01/2024', amount: 18500000, status: 'Paid' },
-  { id: 'e2', month: '12/2023', amount: 15200000, status: 'Paid' },
-  { id: 'e3', month: '11/2023', amount: 13200000, status: 'Pending' },
+  { id: 'e1', month: '01/2024', amount: 740, status: 'Paid' },
+  { id: 'e2', month: '12/2023', amount: 608, status: 'Paid' },
+  { id: 'e3', month: '11/2023', amount: 528, status: 'Pending' },
 ];
 
 const getStatusColor = (status: string) => {
@@ -22,7 +22,7 @@ const getStatusColor = (status: string) => {
 };
 
 const formatCurrency = (amount: number) =>
-  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', minimumFractionDigits: 0 }).format(amount);
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(amount);
 
 export default function PhotographerEarningsPage() {
   const total = payouts.reduce((sum, p) => sum + p.amount, 0);

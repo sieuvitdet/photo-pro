@@ -102,11 +102,11 @@ export type ProjectStatus =
   | 'Delivered';        // Files delivered to client
 
 export type ProjectType =
-  | 'Interior-Design'        // Chụp nội thất đã hoàn thiện
-  | 'Construction-Progress'  // Chụp tiến độ thi công
-  | 'Architecture-Exterior'  // Chụp kiến trúc bên ngoài
-  | 'Before-After'           // Chụp trước và sau thi công
-  | 'Detail-Shots';          // Chụp chi tiết nội thất
+  | 'Interior-Design'        // Completed interior photography
+  | 'Construction-Progress'  // Construction progress documentation
+  | 'Architecture-Exterior'  // Exterior architecture photography
+  | 'Before-After'           // Before-and-after renovation coverage
+  | 'Detail-Shots';          // Interior detail photography
 
 export interface Project {
   id: string;

@@ -3,87 +3,87 @@ import { Client } from '@/types';
 export const mockClients: Client[] = [
   {
     id: 'client-1',
-    name: 'Nguyễn Minh Tuấn',
+    name: 'Minh Tuan Nguyen',
     email: 'tuan.nguyen@gmail.com',
     phone: '+84 901 234 567',
     tier: 'VIP',
     avatar: '/avatars/client1.jpg',
-    company: 'Cá nhân',
-    address: 'Vinhomes Central Park, Bình Thạnh, TP.HCM',
+    company: 'Individual',
+    address: 'Vinhomes Central Park, Binh Thanh District, Ho Chi Minh City',
     totalProjects: 3,
-    totalSpent: 45000000,
+    totalSpent: 45000,
     joinDate: '2023-06-15',
-    notes: 'Chủ căn hộ cao cấp, thường xuyên có nhu cầu chụp nội thất khi hoàn thiện'
+    notes: 'Luxury homeowner with ongoing needs for interior completion shoots'
   },
   {
     id: 'client-2',
-    name: 'Lê Thị Hương',
+    name: 'Thi Huong Le',
     email: 'huong.le@luxury-design.vn',
     phone: '+84 902 345 678',
     tier: 'Regular',
     avatar: '/avatars/client2.jpg',
     company: 'Luxury Interior Design',
-    address: 'Thảo Điền, Quận 2, TP.HCM',
+    address: 'Thao Dien Ward, District 2, Ho Chi Minh City',
     totalProjects: 5,
-    totalSpent: 85000000,
+    totalSpent: 85000,
     joinDate: '2023-03-20',
-    notes: 'Công ty thiết kế nội thất, cần chụp các dự án đã hoàn thành'
+    notes: 'Interior design studio requiring photography for completed projects'
   },
   {
     id: 'client-3',
-    name: 'Công ty TNHH XD Hòa Bình',
+    name: 'Hoa Binh Construction Co.',
     email: 'photo@hoabinhcorp.vn',
     phone: '+84 903 456 789',
     tier: 'VIP',
     avatar: '/avatars/client3.jpg',
-    company: 'Công ty TNHH XD Hòa Bình',
-    address: '123 Lê Lai, Quận 1, TP.HCM',
+    company: 'Hoa Binh Construction Co.',
+    address: '123 Le Lai Street, District 1, Ho Chi Minh City',
     totalProjects: 12,
-    totalSpent: 180000000,
+    totalSpent: 180000,
     joinDate: '2022-11-10',
-    notes: 'Tổng thầu xây dựng, cần chụp tiến độ thi công hàng tháng'
+    notes: 'General contractor needing monthly construction progress coverage'
   },
   {
     id: 'client-4',
-    name: 'Trần Văn Đức',
+    name: 'Van Duc Tran',
     email: 'duc.tran@gmail.com',
     phone: '+84 904 567 890',
     tier: 'Regular',
     avatar: '/avatars/client4.jpg',
-    company: 'Cá nhân',
-    address: 'Bình Thạnh, TP.HCM',
+    company: 'Individual',
+    address: 'Binh Thanh District, Ho Chi Minh City',
     totalProjects: 1,
-    totalSpent: 12000000,
+    totalSpent: 12000,
     joinDate: '2024-01-05',
-    notes: 'Chủ nhà cải tạo, cần chụp before-after'
+    notes: 'Homeowner documenting before-and-after renovation results'
   },
   {
     id: 'client-5',
-    name: 'Showroom Nội Thất Luxury',
+    name: 'Luxury Interior Showroom',
     email: 'marketing@luxury-furniture.vn',
     phone: '+84 905 678 901',
     tier: 'VIP',
     avatar: '/avatars/client5.jpg',
-    company: 'Showroom Nội Thất Luxury',
-    address: 'Nguyễn Huệ, Quận 1, TP.HCM',
+    company: 'Luxury Interior Showroom',
+    address: 'Nguyen Hue Street, District 1, Ho Chi Minh City',
     totalProjects: 8,
-    totalSpent: 120000000,
+    totalSpent: 120000,
     joinDate: '2023-02-15',
-    notes: 'Showroom nội thất cao cấp, chụp sản phẩm định kỳ'
+    notes: 'Premium furniture showroom scheduling recurring product shoots'
   },
   {
     id: 'client-6',
-    name: 'Khách sạn Dalat Boutique',
+    name: 'Dalat Boutique Hotel',
     email: 'manager@dalatboutique.com',
     phone: '+84 906 789 012',
     tier: 'VIP',
     avatar: '/avatars/client6.jpg',
-    company: 'Khách sạn Dalat Boutique',
-    address: 'Trần Phú, TP Đà Lạt',
+    company: 'Dalat Boutique Hotel',
+    address: 'Tran Phu Street, Da Lat City',
     totalProjects: 4,
-    totalSpent: 95000000,
+    totalSpent: 95000,
     joinDate: '2023-05-20',
-    notes: 'Khách sạn boutique, cần chụp ảnh marketing cho website'
+    notes: 'Boutique hotel commissioning marketing imagery for web and social'
   },
   {
     id: 'client-7',
@@ -93,11 +93,11 @@ export const mockClients: Client[] = [
     tier: 'Regular',
     avatar: '/avatars/client7.jpg',
     company: 'WorkHub Vietnam',
-    address: 'Võ Văn Tần, Quận 3, TP.HCM',
+    address: 'Vo Van Tan Street, District 3, Ho Chi Minh City',
     totalProjects: 2,
-    totalSpent: 35000000,
+    totalSpent: 35000,
     joinDate: '2023-09-10',
-    notes: 'Không gian coworking, chụp ảnh quảng cáo'
+    notes: 'Co-working space producing promotional photography'
   },
   {
     id: 'client-8',
@@ -107,11 +107,11 @@ export const mockClients: Client[] = [
     tier: 'VIP',
     avatar: '/avatars/client8.jpg',
     company: 'Sunwah Group',
-    address: 'Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM',
+    address: 'Nguyen Huu Canh Street, Binh Thanh District, Ho Chi Minh City',
     totalProjects: 15,
-    totalSpent: 450000000,
+    totalSpent: 450000,
     joinDate: '2022-08-15',
-    notes: 'Chủ đầu tư bất động sản lớn, chụp tiến độ và hoàn thiện nhiều dự án'
+    notes: 'Major real-estate developer covering progress and completion milestones'
   }
 ];
 

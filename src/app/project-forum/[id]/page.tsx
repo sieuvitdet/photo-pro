@@ -21,7 +21,7 @@ export default function ProjectForumPage() {
   // Mock current user - in real app this would come from auth context
   const currentUser = {
     id: 'client-1',
-    name: 'Nguyễn Minh Tuấn',
+    name: 'Minh Tuan Nguyen',
     role: 'Client-VIP' as const
   };
 
@@ -29,13 +29,13 @@ export default function ProjectForumPage() {
   const [comments, setComments] = useState<ProjectComment[]>([]);
 
   const handleDownloadImage = (image: { name: string }) => {
-    toast.success(`Đang tải xuống ${image.name}`);
+    toast.success(`Downloading ${image.name}`);
     // Implement download logic
   };
 
   const handleDownloadAll = () => {
     if (project?.files) {
-      toast.success(`Đang tải xuống ${project.files.length} file`);
+      toast.success(`Downloading ${project.files.length} files`);
       // Implement download all logic
     }
   };
@@ -50,15 +50,15 @@ export default function ProjectForumPage() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Dự án không tồn tại</h1>
-          <p className="text-gray-600 mb-6">Dự án bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Project Not Found</h1>
+          <p className="text-gray-600 mb-6">The project you are looking for does not exist or has been removed.</p>
           <Button
             variant="ghost"
             className="mb-4"
             onClick={() => router.push('/')}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Về trang chủ
+            Back to Homepage
           </Button>
         </div>
       </div>
@@ -77,15 +77,15 @@ export default function ProjectForumPage() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Không có quyền truy cập</h1>
-          <p className="text-gray-600 mb-6">Bạn không có quyền xem dự án này.</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Access Denied</h1>
+          <p className="text-gray-600 mb-6">You do not have permission to view this project.</p>
           <Button
             variant="ghost"
             className="mb-4"
             onClick={() => router.push('/')}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Về trang chủ
+            Back to homepage
           </Button>
         </div>
       </div>
@@ -176,7 +176,7 @@ export default function ProjectForumPage() {
               }}
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Quay lại 
+              Back
             </Button>
 
             {/* User Role Badge */}
@@ -203,7 +203,7 @@ export default function ProjectForumPage() {
             {project.files.length > 0 && (
               <Button onClick={handleDownloadAll}>
                 <Download className="h-4 w-4 mr-2" />
-                Tải tất cả ảnh
+                Download all photos
               </Button>
             )}
           </div>
@@ -218,9 +218,14 @@ export default function ProjectForumPage() {
                   <Calendar className="h-5 w-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Ngày chụp</p>
+                  <p className="text-sm text-gray-600">Shoot Date</p>
                   <p className="font-semibold text-gray-900">
-                    {new Date(project.scheduledDate).toLocaleDateString('vi-VN')}
+                    {new Date(project.scheduledDate).toLocaleDateString('en-US', {
+                      weekday: 'long',
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
                   </p>
                 </div>
               </div>
@@ -234,7 +239,7 @@ export default function ProjectForumPage() {
                   <MapPin className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Địa điểm</p>
+                  <p className="text-sm text-gray-600">Location</p>
                   <p className="font-semibold text-gray-900">{project.location}</p>
                 </div>
               </div>
@@ -250,7 +255,7 @@ export default function ProjectForumPage() {
                 <div>
                   <p className="text-sm text-gray-600">Photographer</p>
                   <p className="font-semibold text-gray-900">
-                    {project.photographerName || 'Đang chờ nhận'}
+                    {project.photographerName || 'Pending assignment'}
                   </p>
                 </div>
               </div>
@@ -264,9 +269,13 @@ export default function ProjectForumPage() {
                   <DollarSign className="h-5 w-5 text-orange-600" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Ngân sách</p>
+                  <p className="text-sm text-gray-600">Budget</p>
                   <p className="font-semibold text-gray-900">
-                    {new Intl.NumberFormat('vi-VN').format(project.budget)} đ
+                    {new Intl.NumberFormat('en-US', {
+                      style: 'currency',
+                      currency: 'USD',
+                      minimumFractionDigits: 0
+                    }).format(project.budget)}
                   </p>
                 </div>
               </div>
@@ -279,14 +288,14 @@ export default function ProjectForumPage() {
           <TabsList className="grid w-full max-w-lg grid-cols-3">
             <TabsTrigger value="photos">
               <ImageIcon className="h-4 w-4 mr-2" />
-              Ảnh ({project.files.length})
+              Photos ({project.files.length})
             </TabsTrigger>
             <TabsTrigger value="comments">
               <MessageSquare className="h-4 w-4 mr-2" />
               Comments ({comments.length})
             </TabsTrigger>
             <TabsTrigger value="info">
-              Chi tiết
+              Details
             </TabsTrigger>
           </TabsList>
 
@@ -294,7 +303,7 @@ export default function ProjectForumPage() {
           <TabsContent value="photos">
             <Card>
               <CardHeader>
-                <CardTitle>Ảnh dự án</CardTitle>
+                <CardTitle>Project Photos</CardTitle>
               </CardHeader>
               <CardContent>
                 <ImageGallery
@@ -314,7 +323,7 @@ export default function ProjectForumPage() {
           <TabsContent value="comments">
             <Card>
               <CardHeader>
-                <CardTitle>Thảo luận & Feedback</CardTitle>
+                <CardTitle>Discussion & Feedback</CardTitle>
               </CardHeader>
               <CardContent>
                 <CommentThread
@@ -333,58 +342,66 @@ export default function ProjectForumPage() {
           <TabsContent value="info">
             <Card>
               <CardHeader>
-                <CardTitle>Thông tin chi tiết</CardTitle>
+                <CardTitle>Detailed Information</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Địa chỉ chi tiết</h3>
+                  <h3 className="font-semibold text-gray-900 mb-2">Full Address</h3>
                   <p className="text-gray-600">{project.locationAddress}</p>
                   {project.locationNotes && (
                     <p className="text-sm text-gray-500 mt-1">
-                      <strong>Ghi chú:</strong> {project.locationNotes}
+                      <strong>Note:</strong> {project.locationNotes}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Mô tả dự án</h3>
+                  <h3 className="font-semibold text-gray-900 mb-2">Project Description</h3>
                   <p className="text-gray-600 whitespace-pre-wrap">{project.description}</p>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Thông tin thanh toán</h3>
+                  <h3 className="font-semibold text-gray-900 mb-2">Payment Information</h3>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-gray-600">Ngân sách:</span>
+                      <span className="text-gray-600">Budget:</span>
                       <span className="ml-2 font-medium">
-                        {new Intl.NumberFormat('vi-VN').format(project.budget)} đ
+                        {new Intl.NumberFormat('en-US', {
+                          style: 'currency',
+                          currency: 'USD',
+                          minimumFractionDigits: 0
+                        }).format(project.budget)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-gray-600">Đã thanh toán:</span>
+                      <span className="text-gray-600">Paid Amount:</span>
                       <span className="ml-2 font-medium">
-                        {new Intl.NumberFormat('vi-VN').format(project.paidAmount)} đ
+                        {new Intl.NumberFormat('en-US', {
+                          style: 'currency',
+                          currency: 'USD',
+                          minimumFractionDigits: 0
+                        }).format(project.paidAmount)}
                       </span>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Lịch sử</h3>
+                  <h3 className="font-semibold text-gray-900 mb-2">History</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Tạo dự án:</span>
-                      <span>{new Date(project.createdAt).toLocaleString('vi-VN')}</span>
+                      <span className="text-gray-600">Created:</span>
+                      <span>{new Date(project.createdAt).toLocaleString('en-US')}</span>
                     </div>
                     {project.acceptedAt && (
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Photographer nhận:</span>
-                        <span>{new Date(project.acceptedAt).toLocaleString('vi-VN')}</span>
+                        <span className="text-gray-600">Photographer accepted:</span>
+                        <span>{new Date(project.acceptedAt).toLocaleString('en-US')}</span>
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Cập nhật cuối:</span>
-                      <span>{new Date(project.updatedAt).toLocaleString('vi-VN')}</span>
+                      <span className="text-gray-600">Last updated:</span>
+                      <span>{new Date(project.updatedAt).toLocaleString('en-US')}</span>
                     </div>
                   </div>
                 </div>

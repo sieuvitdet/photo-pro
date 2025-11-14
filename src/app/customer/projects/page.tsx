@@ -67,16 +67,16 @@ export default function CustomerProjectsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">
-            Dự án của tôi
+            My Projects
           </h1>
           <p className="text-gray-600 mt-1">
-            Quản lý {projects.length} dự án chụp ảnh
+            Manage {projects.length} photography projects
           </p>
         </div>
         <Button asChild>
           <Link href="/customer/projects/new">
             <PlusCircle className="h-4 w-4 mr-2" />
-            Tạo dự án mới
+            New Project
           </Link>
         </Button>
       </div>
@@ -87,7 +87,7 @@ export default function CustomerProjectsPage() {
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Tìm kiếm dự án..."
+            placeholder="Search projects..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -99,17 +99,17 @@ export default function CustomerProjectsPage() {
           <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as ProjectStatus | 'all')}>
             <SelectTrigger>
               <Filter className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="Lọc theo trạng thái" />
+              <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Tất cả trạng thái</SelectItem>
-              <SelectItem value="Pending">Đang chờ</SelectItem>
-              <SelectItem value="Accepted">Đã nhận</SelectItem>
-              <SelectItem value="In Progress">Đang thực hiện</SelectItem>
-              <SelectItem value="Photos Uploaded">Đã upload ảnh</SelectItem>
-              <SelectItem value="Under Review">Đang review</SelectItem>
-              <SelectItem value="Completed">Hoàn thành</SelectItem>
-              <SelectItem value="Delivered">Đã giao</SelectItem>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="Pending">Pending</SelectItem>
+              <SelectItem value="Accepted">Accepted</SelectItem>
+              <SelectItem value="In Progress">In Progress</SelectItem>
+              <SelectItem value="Photos Uploaded">Photos Uploaded</SelectItem>
+              <SelectItem value="Under Review">Under Review</SelectItem>
+              <SelectItem value="Completed">Completed</SelectItem>
+              <SelectItem value="Delivered">Delivered</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -118,23 +118,23 @@ export default function CustomerProjectsPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white border rounded-lg p-4">
-          <p className="text-sm text-gray-600">Tổng dự án</p>
+          <p className="text-sm text-gray-600">Total Projects</p>
           <p className="text-2xl font-bold text-gray-900">{projects.length}</p>
         </div>
         <div className="bg-white border rounded-lg p-4">
-          <p className="text-sm text-gray-600">Đang chờ</p>
+          <p className="text-sm text-gray-600">Pending</p>
           <p className="text-2xl font-bold text-orange-600">
             {projects.filter(p => p.status === 'Pending').length}
           </p>
         </div>
         <div className="bg-white border rounded-lg p-4">
-          <p className="text-sm text-gray-600">Đang thực hiện</p>
+          <p className="text-sm text-gray-600">In Progress</p>
           <p className="text-2xl font-bold text-blue-600">
             {projects.filter(p => ['Accepted', 'In Progress', 'Photos Uploaded'].includes(p.status)).length}
           </p>
         </div>
         <div className="bg-white border rounded-lg p-4">
-          <p className="text-sm text-gray-600">Hoàn thành</p>
+          <p className="text-sm text-gray-600">Completed</p>
           <p className="text-2xl font-bold text-green-600">
             {projects.filter(p => p.status === 'Completed' || p.status === 'Delivered').length}
           </p>
@@ -155,13 +155,13 @@ export default function CustomerProjectsPage() {
       {/* Info Box */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <h3 className="font-semibold text-blue-900 mb-2">
-          💡 Mẹo sử dụng
+          💡 Usage Tips
         </h3>
         <ul className="text-sm text-blue-800 space-y-1">
-          <li>• Click vào dự án để xem chi tiết và ảnh</li>
-          <li>• Dự án có badge Mới có ảnh mới được upload</li>
-          <li>• Bạn có thể review và comment trực tiếp trên ảnh</li>
-          <li>• Tải xuống tất cả ảnh sau khi thanh toán (Client Regular) hoặc ngay lập tức (Client VIP)</li>
+          <li>• Click on a project to view details and photos</li>
+          <li>• Projects with a New badge have newly uploaded photos</li>
+          <li>• You can review and comment directly on photos</li>
+          <li>• Download all photos after payment (Regular Client) or immediately (VIP Client)</li>
         </ul>
       </div>
     </div>

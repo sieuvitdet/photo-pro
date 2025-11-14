@@ -14,10 +14,10 @@ interface PhotographerLayoutProps {
 
 const navigation = [
   { name: 'Dashboard', href: '/photographer', icon: LayoutDashboard },
-  { name: 'Dự án đang có', href: '/photographer/available-projects', icon: Briefcase },
-  { name: 'Dự án của tôi', href: '/photographer/assignments', icon: Calendar },
-  { name: 'Upload ảnh', href: '/photographer/uploads', icon: Upload },
-  { name: 'Thu nhập', href: '/photographer/earnings', icon: DollarSign },
+  { name: 'Available Projects', href: '/photographer/available-projects', icon: Briefcase },
+  { name: 'My Projects', href: '/photographer/assignments', icon: Calendar },
+  { name: 'Upload Photos', href: '/photographer/uploads', icon: Upload },
+  { name: 'Earnings', href: '/photographer/earnings', icon: DollarSign },
 ];
 
 export default function PhotographerLayout({ children }: PhotographerLayoutProps) {
@@ -26,7 +26,7 @@ export default function PhotographerLayout({ children }: PhotographerLayoutProps
 
   // Mock user - in real app would come from auth context
   const user = {
-    name: 'Trần Văn Hùng',
+    name: 'Hung Tran',
     specialties: ['Interior', 'Architecture'],
     avatar: null,
     rating: 4.9
@@ -99,7 +99,7 @@ export default function PhotographerLayout({ children }: PhotographerLayoutProps
               <Button variant="ghost" size="sm" className="flex-1" asChild>
                 <Link href="/photographer/settings">
                   <Settings className="w-4 w-4 mr-2" />
-                  Cài đặt
+                  Settings
                 </Link>
               </Button>
             </div>

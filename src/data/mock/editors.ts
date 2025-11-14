@@ -7,12 +7,12 @@ export interface EditorItem extends Editor {
 export const mockEditors: EditorItem[] = [
   {
     id: 'editor-1',
-    name: 'Nguyễn Thị Hoa',
+    name: 'Thi Hoa Nguyen',
     email: 'hoa.nguyen@photo-pro.com',
     phone: '+84 901 234 567',
     specialties: ['Color Grading', 'Retouching', 'Architecture'],
     skills: ['Photoshop', 'Lightroom', 'Capture One', 'DaVinci Resolve'],
-    hourlyRate: 150000,
+    hourlyRate: 65,
     availability: {
       monday: true,
       tuesday: true,
@@ -30,7 +30,7 @@ export const mockEditors: EditorItem[] = [
     totalProjects: 156,
     completedProjects: 148,
     joinDate: '2023-01-15',
-    bio: 'Chuyên gia chỉnh sửa ảnh với 5 năm kinh nghiệm trong lĩnh vực kiến trúc và nội thất.',
+    bio: 'Photo editor with 5 years of experience across architecture and interior projects.',
     portfolio: [
       '/images/portfolio/editor-1-1.jpg',
       '/images/portfolio/editor-1-2.jpg',
@@ -42,12 +42,12 @@ export const mockEditors: EditorItem[] = [
   },
   {
     id: 'editor-2',
-    name: 'Trần Văn Minh',
+    name: 'Van Minh Tran',
     email: 'minh.tran@photo-pro.com',
     phone: '+84 902 345 678',
     specialties: ['Fashion', 'Wedding', 'Commercial'],
     skills: ['Photoshop', 'Lightroom', 'After Effects', 'Premiere Pro'],
-    hourlyRate: 180000,
+    hourlyRate: 78,
     availability: {
       monday: true,
       tuesday: true,
@@ -65,7 +65,7 @@ export const mockEditors: EditorItem[] = [
     totalProjects: 203,
     completedProjects: 195,
     joinDate: '2022-08-20',
-    bio: 'Editor chuyên nghiệp với kinh nghiệm 6 năm trong lĩnh vực thời trang và sự kiện.',
+    bio: 'Senior editor with 6 years of experience in fashion, wedding, and commercial work.',
     portfolio: [
       '/images/portfolio/editor-2-1.jpg',
       '/images/portfolio/editor-2-2.jpg',
@@ -77,12 +77,12 @@ export const mockEditors: EditorItem[] = [
   },
   {
     id: 'editor-3',
-    name: 'Lê Thị Lan Anh',
+    name: 'Lan Anh Le',
     email: 'lananh.le@photo-pro.com',
     phone: '+84 903 456 789',
     specialties: ['Interior Design', 'Product Photography', 'Real Estate'],
     skills: ['Photoshop', 'Lightroom', 'Sketch', 'Figma'],
-    hourlyRate: 140000,
+    hourlyRate: 60,
     availability: {
       monday: true,
       tuesday: true,
@@ -100,7 +100,7 @@ export const mockEditors: EditorItem[] = [
     totalProjects: 98,
     completedProjects: 92,
     joinDate: '2023-06-10',
-    bio: 'Chuyên gia chỉnh sửa ảnh nội thất và bất động sản với phong cách tinh tế.',
+    bio: 'Interior and real-estate retouching specialist known for refined, clean aesthetics.',
     portfolio: [
       '/images/portfolio/editor-3-1.jpg',
       '/images/portfolio/editor-3-2.jpg',
@@ -112,12 +112,12 @@ export const mockEditors: EditorItem[] = [
   },
   {
     id: 'editor-4',
-    name: 'Phạm Đức Thành',
+    name: 'Duc Thanh Pham',
     email: 'thanh.pham@photo-pro.com',
     phone: '+84 904 567 890',
     specialties: ['Construction Progress', 'Before-After', 'Documentary'],
     skills: ['Photoshop', 'Lightroom', 'Capture One', 'Luminar'],
-    hourlyRate: 160000,
+    hourlyRate: 70,
     availability: {
       monday: true,
       tuesday: true,
@@ -135,7 +135,7 @@ export const mockEditors: EditorItem[] = [
     totalProjects: 134,
     completedProjects: 128,
     joinDate: '2022-12-01',
-    bio: 'Editor chuyên về ảnh thi công và tiến độ dự án với khả năng xử lý ảnh số lượng lớn.',
+    bio: 'Focuses on construction and progress imagery with high-volume batch processing skills.',
     portfolio: [
       '/images/portfolio/editor-4-1.jpg',
       '/images/portfolio/editor-4-2.jpg',

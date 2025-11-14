@@ -11,16 +11,16 @@ import { useRouter } from 'next/navigation';
 // Mock users for demo
 const mockUsers = {
   customer: [
-    { email: 'customer@example.com', password: '123456', name: 'Nguyễn Thị Minh Châu' },
-    { email: 'client@example.com', password: '123456', name: 'Trần Văn Hùng' }
+    { email: 'customer@example.com', password: '123456', name: 'Minh Chau Nguyen' },
+    { email: 'client@example.com', password: '123456', name: 'Hung Tran' }
   ],
   photographer: [
-    { email: 'photographer@photopro.vn', password: '123456', name: 'Nguyễn Văn An' },
-    { email: 'photographer2@photopro.vn', password: '123456', name: 'Trần Thị Bình' }
+    { email: 'photographer@photopro.vn', password: '123456', name: 'Van An Nguyen' },
+    { email: 'photographer2@photopro.vn', password: '123456', name: 'Thi Binh Tran' }
   ],
   editor: [
-    { email: 'editor@photopro.vn', password: '123456', name: 'Phạm Thị Dung' },
-    { email: 'editor2@photopro.vn', password: '123456', name: 'Lê Văn Cường' }
+    { email: 'editor@photopro.vn', password: '123456', name: 'Thi Dung Pham' },
+    { email: 'editor2@photopro.vn', password: '123456', name: 'Van Cuong Le' }
   ],
   admin: [
     { email: 'admin@photopro.vn', password: '123456', name: 'Admin User' }
@@ -104,13 +104,13 @@ export default function LoginPage() {
 
           {/* Testimonial Text */}
           <blockquote className="text-white text-xl md:text-2xl font-light leading-relaxed mb-6">
-            PhotoPro giúp chúng tôi quản lý toàn bộ quy trình chụp ảnh kiến trúc một cách chuyên nghiệp và hiệu quả. Từ đặt lịch đến giao hàng, mọi thứ đều rõ ràng và minh bạch.
+            “PhotoPro helps us manage the entire architecture photography workflow with professional precision. From scheduling to delivery, everything is transparent and organized.”
           </blockquote>
 
           {/* Author */}
           <div>
-            <p className="text-white font-semibold">Nguyễn Văn An</p>
-            <p className="text-white/60 text-sm">Giám đốc - Studio Kiến Trúc ABC</p>
+            <p className="text-white font-semibold">Van An Nguyen</p>
+            <p className="text-white/60 text-sm">Director - ABC Architecture Studio</p>
           </div>
 
           {/* Logo/Branding at bottom */}
@@ -132,20 +132,20 @@ export default function LoginPage() {
               <Camera className="w-8 h-8 text-slate-800" />
               <h1 className="text-2xl font-bold text-slate-900">PhotoPro</h1>
             </div>
-            <p className="text-sm text-slate-600">Giải pháp quản lý chụp ảnh kiến trúc</p>
+            <p className="text-sm text-slate-600">Architecture photography management platform</p>
           </div>
 
           {/* Title */}
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome back!</h2>
-            <p className="text-slate-600">Đăng nhập vào tài khoản của bạn</p>
+            <p className="text-slate-600">Sign in your account</p>
           </div>
 
           {/* Role Selector */}
           <Tabs value={userType} onValueChange={setUserType} className="mb-6">
             <TabsList className="grid w-full grid-cols-4 mb-6">
-              <TabsTrigger value="customer" className="text-xs">Khách</TabsTrigger>
-              <TabsTrigger value="photographer" className="text-xs">Photo</TabsTrigger>
+              <TabsTrigger value="customer" className="text-xs">Customer</TabsTrigger>
+              <TabsTrigger value="photographer" className="text-xs">Photographer</TabsTrigger>
               <TabsTrigger value="editor" className="text-xs">Editor</TabsTrigger>
               <TabsTrigger value="admin" className="text-xs">Admin</TabsTrigger>
             </TabsList>
@@ -187,7 +187,7 @@ export default function LoginPage() {
                       size="sm"
                       className="absolute right-0 top-0 h-11 px-3 hover:bg-transparent"
                       onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="h-4 w-4 text-slate-400" /> : <Eye className="h-4 w-4 text-slate-400" />}
                     </Button>
@@ -200,7 +200,7 @@ export default function LoginPage() {
                   className="w-full h-11 text-base font-medium"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
+                  {isLoading ? 'Signing in...' : 'Sign in'}
                 </Button>
               </form>
 
@@ -210,13 +210,13 @@ export default function LoginPage() {
                   <div className="w-full border-t border-slate-200" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-white px-2 text-slate-500">hoặc</span>
+                  <span className="bg-white px-2 text-slate-500">or</span>
                 </div>
               </div>
 
               {/* Demo Accounts */}
               <div className="space-y-3">
-                <p className="text-sm text-slate-600 text-center">Tài khoản demo nhanh:</p>
+                <p className="text-sm text-slate-600 text-center">Quick demo accounts:</p>
                 <div className="space-y-2">
                   {mockUsers[userType as keyof typeof mockUsers].map((user, index) => (
                     <button
@@ -245,9 +245,9 @@ export default function LoginPage() {
           {/* Footer Links */}
           <div className="mt-8 text-center space-y-4">
             <p className="text-sm text-slate-600">
-              Chưa có tài khoản?{' '}
+              Don't have an account?{' '}
               <Button variant="link" className="p-0 h-auto font-semibold text-slate-900" onClick={() => router.push('/register')}>
-                Đăng ký ngay
+                Sign up
               </Button>
             </p>
             
@@ -257,7 +257,7 @@ export default function LoginPage() {
               onClick={() => router.push('/')}
               className="text-slate-600"
             >
-              ← Về trang chủ
+              ← Back to Home
             </Button>
           </div>
         </div>

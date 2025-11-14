@@ -27,7 +27,7 @@ export default function PhotographerSettingsPage() {
           <form onSubmit={onSave} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <Label htmlFor="name">Full Name</Label>
-              <Input id="name" placeholder="Your name" defaultValue="Nguyễn Văn An" />
+              <Input id="name" placeholder="Your name" defaultValue="Van An Nguyen" />
             </div>
             <div>
               <Label htmlFor="email">Email</Label>

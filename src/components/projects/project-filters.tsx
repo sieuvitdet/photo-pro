@@ -60,10 +60,10 @@ export function ProjectFilters() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Photographers</SelectItem>
-              <SelectItem value="an">Nguyễn Văn An</SelectItem>
-              <SelectItem value="binh">Trần Thị Bình</SelectItem>
-              <SelectItem value="cuong">Lê Văn Cường</SelectItem>
-              <SelectItem value="dung">Phạm Thị Dung</SelectItem>
+              <SelectItem value="an">Van An Nguyen</SelectItem>
+              <SelectItem value="binh">Thi Binh Tran</SelectItem>
+              <SelectItem value="cuong">Van Cuong Le</SelectItem>
+              <SelectItem value="dung">Thi Dung Pham</SelectItem>
             </SelectContent>
           </Select>
 

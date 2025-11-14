@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Project } from '@/types';
 import { format } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 
 export interface AvailableProjectsCardProps {
   project: Project;
@@ -16,11 +16,11 @@ export interface AvailableProjectsCardProps {
 }
 
 const PROJECT_TYPE_LABELS: Record<string, string> = {
-  'Interior-Design': 'Nội thất',
-  'Construction-Progress': 'Tiến độ thi công',
-  'Architecture-Exterior': 'Kiến trúc',
+  'Interior-Design': 'Interior',
+  'Construction-Progress': 'Construction Progress',
+  'Architecture-Exterior': 'Architecture',
   'Before-After': 'Before-After',
-  'Detail-Shots': 'Chi tiết'
+  'Detail-Shots': 'Details'
 };
 
 export function AvailableProjectsCard({
@@ -44,7 +44,7 @@ export function AvailableProjectsCard({
               </Badge>
               {isUpcoming && daysUntil <= 3 && (
                 <Badge variant="destructive">
-                  Gấp - {daysUntil} ngày nữa
+                  Urgent - {daysUntil} day{daysUntil !== 1 ? 's' : ''} left
                 </Badge>
               )}
             </div>
@@ -59,7 +59,7 @@ export function AvailableProjectsCard({
         {/* Client Info */}
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <Building2 className="h-4 w-4" />
-          <span>Khách hàng: <span className="font-medium text-gray-900">{project.clientName}</span></span>
+          <span>Client: <span className="font-medium text-gray-900">{project.clientName}</span></span>
         </div>
 
         {/* Schedule */}
@@ -67,10 +67,10 @@ export function AvailableProjectsCard({
           <Calendar className="h-4 w-4 flex-shrink-0" />
           <div className="flex flex-col">
             <span className="font-medium text-gray-900">
-              {format(scheduledDate, 'EEEE, dd MMMM yyyy', { locale: vi })}
+              {format(scheduledDate, 'EEEE, dd MMMM yyyy', { locale: enUS })}
             </span>
             <span className="text-xs">
-              {format(scheduledDate, 'HH:mm', { locale: vi })}
+              {format(scheduledDate, 'HH:mm', { locale: enUS })}
             </span>
           </div>
         </div>
@@ -88,7 +88,7 @@ export function AvailableProjectsCard({
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <DollarSign className="h-4 w-4" />
           <span className="font-semibold text-green-600">
-            {new Intl.NumberFormat('vi-VN').format(project.budget)} VNĐ
+            ${new Intl.NumberFormat('en-US').format(project.budget)}
           </span>
         </div>
 
@@ -106,7 +106,7 @@ export function AvailableProjectsCard({
           className="flex-1"
           onClick={() => onViewDetails(project.id)}
         >
-          Xem chi tiết
+          View Details
         </Button>
         <Button
           className="flex-1"
@@ -114,11 +114,11 @@ export function AvailableProjectsCard({
           disabled={isAccepting}
         >
           {isAccepting ? (
-            'Đang xử lý...'
+            'Processing...'
           ) : (
             <>
               <Check className="h-4 w-4 mr-2" />
-              Nhận việc
+              Accept Job
             </>
           )}
         </Button>

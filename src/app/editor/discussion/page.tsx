@@ -8,7 +8,7 @@ import { useState } from 'react';
 
 const projects = [
   { id: 'ep1', name: 'Fashion Collection Spring 2024' },
-  { id: 'ep2', name: 'Wedding Photography - Hùng & Lan' },
+  { id: 'ep2', name: 'Wedding Photography - Hung & Lan' },
 ];
 
 export default function EditorDiscussionPage() {

@@ -21,8 +21,8 @@ export default function UploadPhotosPage() {
   const selectedProject = acceptedProjects.find(p => p.id === selectedProjectId);
 
   const handleUploadComplete = () => {
-    toast.success('Upload thành công!', {
-      description: `Đã upload ảnh lên dự án "${selectedProject?.title}"`
+    toast.success('Upload successful!', {
+      description: `Photos uploaded to project "${selectedProject?.title}"`
     });
   };
 
@@ -38,7 +38,7 @@ export default function UploadPhotosPage() {
           >
             <Link href="/photographer">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Quay lại
+              Back
             </Link>
           </Button>
 
@@ -48,10 +48,10 @@ export default function UploadPhotosPage() {
             </div>
             <div>
               <h1 className="text-3xl font-bold text-gray-900">
-                Upload ảnh dự án
+                Upload Project Photos
               </h1>
               <p className="text-gray-600 mt-1">
-                Upload ảnh RAW và preview cho khách hàng xem
+                Upload RAW photos and previews for clients to view
               </p>
             </div>
           </div>
@@ -60,9 +60,9 @@ export default function UploadPhotosPage() {
         {/* Project Selection */}
         <Card className="mb-6">
           <CardHeader>
-            <CardTitle>Chọn dự án</CardTitle>
+            <CardTitle>Select Project</CardTitle>
             <CardDescription>
-              Chọn dự án bạn muốn upload ảnh
+              Choose the project you want to upload photos to
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -70,11 +70,11 @@ export default function UploadPhotosPage() {
               <div className="text-center py-8">
                 <Camera className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 mb-4">
-                  Bạn chưa có dự án nào được phân công
+                  You don't have any assigned projects yet
                 </p>
                 <Button asChild>
                   <Link href="/photographer/available-projects">
-                    Xem dự án khả dụng
+                    View Available Projects
                   </Link>
                 </Button>
               </div>
@@ -82,7 +82,7 @@ export default function UploadPhotosPage() {
               <div className="space-y-4">
                 <Select value={selectedProjectId} onValueChange={setSelectedProjectId}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Chọn một dự án..." />
+                    <SelectValue placeholder="Select a project..." />
                   </SelectTrigger>
                   <SelectContent>
                     {acceptedProjects.map((project) => (
@@ -90,7 +90,7 @@ export default function UploadPhotosPage() {
                         <div className="flex flex-col">
                           <span className="font-medium">{project.title}</span>
                           <span className="text-xs text-gray-500">
-                            {project.clientName} • {new Date(project.scheduledDate).toLocaleDateString('vi-VN')}
+                            {project.clientName} • {new Date(project.scheduledDate).toLocaleDateString('en-US')}
                           </span>
                         </div>
                       </SelectItem>
@@ -106,17 +106,17 @@ export default function UploadPhotosPage() {
                     </h3>
                     <div className="grid grid-cols-2 gap-2 text-sm text-blue-800">
                       <div>
-                        <span className="font-medium">Khách hàng:</span> {selectedProject.clientName}
+                        <span className="font-medium">Client:</span> {selectedProject.clientName}
                       </div>
                       <div>
-                        <span className="font-medium">Loại:</span> {selectedProject.type}
+                        <span className="font-medium">Type:</span> {selectedProject.type}
                       </div>
                       <div>
-                        <span className="font-medium">Địa điểm:</span> {selectedProject.location}
+                        <span className="font-medium">Location:</span> {selectedProject.location}
                       </div>
                       <div>
-                        <span className="font-medium">Ngày chụp:</span>{' '}
-                        {new Date(selectedProject.scheduledDate).toLocaleDateString('vi-VN')}
+                        <span className="font-medium">Shoot Date:</span>{' '}
+                        {new Date(selectedProject.scheduledDate).toLocaleDateString('en-US')}
                       </div>
                     </div>
                   </div>

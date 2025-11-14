@@ -5,9 +5,9 @@ import { TrendingUp } from 'lucide-react';
 
 export default function AdminAnalyticsPage() {
   const metrics = [
-    { label: 'Total Revenue', value: '485,000,000 ₫' },
+    { label: 'Total Revenue', value: '$485,000' },
     { label: 'Active Projects', value: '18' },
-    { label: 'Avg Project Value', value: '12,500,000 ₫' },
+    { label: 'Avg Project Value', value: '$12,500' },
   ];
 
   return (
